@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -43,13 +43,10 @@
         ::-webkit-scrollbar-track { background: #090D16; }
         ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #334155; }
-        
-        /* Custom scrollbar for the new inventory panel */
         .inventory-scroll::-webkit-scrollbar { width: 6px; }
-        .inventory-scroll::-webkit-scrollbar-track { background: transparent; }
-        .inventory-scroll::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
-        .inventory-scroll::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
-
+        .inventory-scroll::-webkit-scrollbar-track { background: rgba(9, 13, 22, 0.6); border-radius: 4px; }
+        .inventory-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .inventory-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
         .rainbow-border { background: linear-gradient(90deg, #EF4444, #F59E0B, #10B981, #3B82F6, #8B5CF6); }
         .rainbow-text {
             background: linear-gradient(135deg, #F59E0B 0%, #EF4444 35%, #8B5CF6 70%, #3B82F6 100%);
@@ -66,6 +63,7 @@
 </head>
 <body class="bg-[#090D16] text-slate-100 font-sans antialiased selection:bg-purple-600 selection:text-white min-h-screen flex flex-col">
 
+    <!-- Header Navigation -->
     <header class="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 transition-all duration-300" id="main-nav">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
@@ -91,9 +89,6 @@
                     <a href="#passes" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">Day Passes</a>
                     <a href="#itinerary" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">Itinerary</a>
                     <a href="#faq" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">FAQ</a>
-                    <button onclick="openSheetsModal()" class="px-3 py-2 rounded-lg text-emerald-400 hover:text-emerald-300 hover:bg-slate-800/60 transition flex items-center gap-1.5 text-xs font-semibold border border-emerald-500/30">
-                        <i class="fa-solid fa-table"></i> Google Sheets DB
-                    </button>
                     <a href="#register" class="ml-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:opacity-95 text-slate-950 font-bold transition shadow-lg shadow-amber-500/20 hover:scale-105">
                         Register Now
                     </a>
@@ -101,9 +96,6 @@
 
                 <!-- Mobile menu toggle -->
                 <div class="lg:hidden flex items-center space-x-2">
-                    <button onclick="openSheetsModal()" class="text-emerald-400 p-2 rounded-xl bg-slate-800/60 border border-emerald-500/30 text-xs">
-                        <i class="fa-solid fa-table"></i>
-                    </button>
                     <button id="mobile-menu-btn" onclick="toggleMobileMenu()" type="button" class="text-slate-300 hover:text-white p-2.5 rounded-xl bg-slate-800/60 border border-slate-700" aria-label="Toggle menu">
                         <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
                     </button>
@@ -120,21 +112,19 @@
             <a href="#passes" onclick="toggleMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white font-medium">Day Passes</a>
             <a href="#itinerary" onclick="toggleMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white font-medium">Itinerary</a>
             <a href="#faq" onclick="toggleMobileMenu()" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white font-medium">FAQ</a>
-            <button onclick="openSheetsModal(); toggleMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-lg text-emerald-400 hover:bg-slate-800 font-semibold flex items-center gap-2">
-                <i class="fa-solid fa-table"></i> Connect Google Sheets Database
-            </button>
             <a href="#register" onclick="toggleMobileMenu()" class="mobile-nav-link block mt-4 px-4 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-slate-950 text-center font-extrabold">Register Now</a>
         </div>
     </header>
 
     <main class="flex-grow">
+        <!-- HERO / OVERVIEW SECTION -->
         <section id="overview" class="relative overflow-hidden pt-10 pb-20 md:pt-16 md:pb-28">
             <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-purple-600/15 blur-[140px] rounded-full pointer-events-none"></div>
             <div class="absolute top-1/3 left-1/4 w-[450px] h-[450px] bg-amber-500/15 blur-[120px] rounded-full pointer-events-none"></div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="text-center max-w-4xl mx-auto">
-                    
+
                     <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-slate-900/90 border border-slate-700/80 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6 shadow-inner">
                         <span>❤️ Sing on family...</span>
                     </div>
@@ -180,7 +170,7 @@
         <!-- PHOTO GALLERY SECTION -->
         <section id="gallery" class="py-20 bg-slate-900/40 border-t border-slate-800/80">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
+
                 <div class="text-center max-w-3xl mx-auto mb-10">
                     <span class="text-purple-400 text-xs font-bold uppercase tracking-widest">Explore Camp Bob Waldorf</span>
                     <h2 class="text-3xl sm:text-4xl font-bold font-heading mt-2 mb-4">Retreat Photo Gallery</h2>
@@ -204,27 +194,27 @@
                 <div id="gallery-category-cabins" class="gallery-category-panel space-y-8">
                     <!-- Sub-section selector for Cabins -->
                     <div class="flex flex-wrap justify-center gap-2 text-xs font-medium border-b border-slate-800 pb-4">
-                        <button onclick="filterCabinSub('all')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-800 text-amber-400 font-bold border border-slate-700">All Cabins</button>
-                        <button onclick="filterCabinSub('powhatan')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Powhatan</button>
-                        <button onclick="filterCabinSub('shoshone')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Shoshone</button>
-                        <button onclick="filterCabinSub('iroquois')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Iroquois</button>
-                        <button onclick="filterCabinSub('wangari')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Wangari</button>
-                        <button onclick="filterCabinSub('sequoia')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Sequoia</button>
-                        <button onclick="filterCabinSub('aztec')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Aztec</button>
-                        <button onclick="filterCabinSub('tongva')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Tongva</button>
-                        <button onclick="filterCabinSub('witherbee')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Witherbee Wolf Den</button>
-                        <button onclick="filterCabinSub('teencenter')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Teen Center Rooms</button>
-                        <button onclick="filterCabinSub('crow')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Crow</button>
-                        <button onclick="filterCabinSub('oaks2')" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">The Oaks 2</button>
+                        <button onclick="filterCabinSub('all', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-800 text-amber-400 font-bold border border-slate-700">All Cabins</button>
+                        <button onclick="filterCabinSub('powhatan', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Powhatan</button>
+                        <button onclick="filterCabinSub('shoshone', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Shoshone</button>
+                        <button onclick="filterCabinSub('iroquois', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Iroquois</button>
+                        <button onclick="filterCabinSub('wangari', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Wangari</button>
+                        <button onclick="filterCabinSub('sequoia', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Sequoia</button>
+                        <button onclick="filterCabinSub('aztec', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Aztec</button>
+                        <button onclick="filterCabinSub('tongva', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Tongva</button>
+                        <button onclick="filterCabinSub('witherbee', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Witherbee Wolf Den</button>
+                        <button onclick="filterCabinSub('teencenter', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Teen Center Rooms</button>
+                        <button onclick="filterCabinSub('crow', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Crow</button>
+                        <button onclick="filterCabinSub('oaks2', this)" class="cabin-sub-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">The Oaks 2</button>
                     </div>
 
                     <!-- Photo Grid Container -->
                     <div id="cabin-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         <!-- Powhatan -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition cursor-pointer" data-sub="powhatan" onclick="openGalleryModal('Powhatan Cabin', 'Powhatan')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative">
-                                <img src="Powhatan/1.jpg" onerror="handleCardImgError(this, 'Powhatan')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative overflow-hidden">
+                                <img src="Powhatan/1.jpg" onerror="handleCardImgError(this, 'Powhatan')" alt="Powhatan Cabin" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-house-chimney text-4xl mb-2 text-amber-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Powhatan Folder</span>
                                 </div>
@@ -240,9 +230,9 @@
 
                         <!-- Shoshone -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition cursor-pointer" data-sub="shoshone" onclick="openGalleryModal('Shoshone Cabin', 'Shoshone')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative">
-                                <img src="Shoshone/1.jpg" onerror="handleCardImgError(this, 'Shoshone')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative overflow-hidden">
+                                <img src="Shoshone/1.jpg" onerror="handleCardImgError(this, 'Shoshone')" alt="Shoshone Cabin" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-house-chimney text-4xl mb-2 text-amber-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Shoshone Folder</span>
                                 </div>
@@ -258,9 +248,9 @@
 
                         <!-- Iroquois -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-purple-500/50 transition cursor-pointer" data-sub="iroquois" onclick="openGalleryModal('Iroquois Cabin (Substance-Free)', 'Iroquois')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-purple-400 transition relative">
-                                <img src="Iroquois/1.jpg" onerror="handleCardImgError(this, 'Iroquois')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-purple-400 transition relative overflow-hidden">
+                                <img src="Iroquois/1.jpg" onerror="handleCardImgError(this, 'Iroquois')" alt="Iroquois Cabin" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-house-chimney text-4xl mb-2 text-purple-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Iroquois Folder</span>
                                 </div>
@@ -276,9 +266,9 @@
 
                         <!-- Wangari -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition cursor-pointer" data-sub="wangari" onclick="openGalleryModal('Wangari Cabin', 'Wangari')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative">
-                                <img src="Wangari/1.jpg" onerror="handleCardImgError(this, 'Wangari')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative overflow-hidden">
+                                <img src="Wangari/1.jpg" onerror="handleCardImgError(this, 'Wangari')" alt="Wangari Cabin" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-house-chimney text-4xl mb-2 text-amber-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Wangari Folder</span>
                                 </div>
@@ -294,9 +284,9 @@
 
                         <!-- Sequoia -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition cursor-pointer" data-sub="sequoia" onclick="openGalleryModal('Sequoia Cabin', 'Sequoia')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative">
-                                <img src="Sequoia/1.jpg" onerror="handleCardImgError(this, 'Sequoia')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative overflow-hidden">
+                                <img src="Sequoia/1.jpg" onerror="handleCardImgError(this, 'Sequoia')" alt="Sequoia Cabin" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-house-chimney text-4xl mb-2 text-amber-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Sequoia Folder</span>
                                 </div>
@@ -312,9 +302,9 @@
 
                         <!-- Aztec -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-emerald-500/50 transition cursor-pointer" data-sub="aztec" onclick="openGalleryModal('Aztec Cabin', 'Aztec')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-emerald-400 transition relative">
-                                <img src="Aztec/1.jpg" onerror="handleCardImgError(this, 'Aztec')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-emerald-400 transition relative overflow-hidden">
+                                <img src="Aztec/1.jpg" onerror="handleCardImgError(this, 'Aztec')" alt="Aztec Cabin" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-house-chimney text-4xl mb-2 text-emerald-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Aztec Folder</span>
                                 </div>
@@ -330,9 +320,9 @@
 
                         <!-- Tongva -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-emerald-500/50 transition cursor-pointer" data-sub="tongva" onclick="openGalleryModal('Tongva Cabin', 'Tongva')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-emerald-400 transition relative">
-                                <img src="Tongva/1.jpg" onerror="handleCardImgError(this, 'Tongva')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-emerald-400 transition relative overflow-hidden">
+                                <img src="Tongva/1.jpg" onerror="handleCardImgError(this, 'Tongva')" alt="Tongva Cabin" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-house-chimney text-4xl mb-2 text-emerald-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Tongva Folder</span>
                                 </div>
@@ -348,9 +338,9 @@
 
                         <!-- Witherbee Wolf Den -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-rose-500/50 transition cursor-pointer" data-sub="witherbee" onclick="openGalleryModal('Witherbee Wolf Den', 'Witherbee Wolf Den')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-rose-400 transition relative">
-                                <img src="Witherbee Wolf Den/1.jpg" onerror="handleCardImgError(this, 'Witherbee Wolf Den')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-rose-400 transition relative overflow-hidden">
+                                <img src="Witherbee Wolf Den/1.jpg" onerror="handleCardImgError(this, 'Witherbee Wolf Den')" alt="Witherbee Wolf Den" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-house-chimney text-4xl mb-2 text-rose-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Witherbee Wolf Den Folder</span>
                                 </div>
@@ -366,9 +356,9 @@
 
                         <!-- Teen Center Rooms -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-purple-500/50 transition cursor-pointer" data-sub="teencenter" onclick="openGalleryModal('Teen Center Rooms', 'Teen Center Rooms')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-purple-400 transition relative">
-                                <img src="Teen Center Rooms/1.jpg" onerror="handleCardImgError(this, 'Teen Center Rooms')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-purple-400 transition relative overflow-hidden">
+                                <img src="Teen Center Rooms/1.jpg" onerror="handleCardImgError(this, 'Teen Center Rooms')" alt="Teen Center Rooms" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-bed text-4xl mb-2 text-purple-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Teen Center Rooms Folder</span>
                                 </div>
@@ -384,9 +374,9 @@
 
                         <!-- Crow -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition cursor-pointer" data-sub="crow" onclick="openGalleryModal('Crow Cabin', 'Crow')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative">
-                                <img src="Crow/1.jpg" onerror="handleCardImgError(this, 'Crow')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative overflow-hidden">
+                                <img src="Crow/1.jpg" onerror="handleCardImgError(this, 'Crow')" alt="Crow Cabin" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-house-chimney text-4xl mb-2 text-amber-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">Crow Folder</span>
                                 </div>
@@ -402,9 +392,9 @@
 
                         <!-- The Oaks 2 -->
                         <div class="cabin-photo-card glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-sky-500/50 transition cursor-pointer" data-sub="oaks2" onclick="openGalleryModal('The Oaks 2', 'The Oaks 2')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-sky-400 transition relative">
-                                <img src="The Oaks 2/1.jpg" onerror="handleCardImgError(this, 'The Oaks 2')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-sky-400 transition relative overflow-hidden">
+                                <img src="The Oaks 2/1.jpg" onerror="handleCardImgError(this, 'The Oaks 2')" alt="The Oaks 2" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-tree text-4xl mb-2 text-sky-400/60"></i>
                                     <span class="text-xs font-semibold text-slate-300">The Oaks 2 Folder</span>
                                 </div>
@@ -424,9 +414,9 @@
                 <div id="gallery-category-common" class="gallery-category-panel hidden space-y-8">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
                         <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition cursor-pointer" onclick="openGalleryModal('Common Areas', 'Common Areas')">
-                            <div class="h-56 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative">
-                                <img src="Common Areas/1.jpg" onerror="handleCardImgError(this, 'Common Areas')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-56 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative overflow-hidden">
+                                <img src="Common Areas/1.jpg" onerror="handleCardImgError(this, 'Common Areas')" alt="Common Areas" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-utensils text-5xl mb-3 text-amber-400/60"></i>
                                     <span class="text-sm font-semibold text-slate-300">Common Areas Folder</span>
                                 </div>
@@ -441,9 +431,9 @@
                         </div>
 
                         <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-emerald-500/50 transition cursor-pointer" onclick="openGalleryModal('Camp Activities', 'Camp Activities')">
-                            <div class="h-56 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-emerald-400 transition relative">
-                                <img src="Camp Activities/1.jpg" onerror="handleCardImgError(this, 'Camp Activities')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
+                            <div class="h-56 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-emerald-400 transition relative overflow-hidden">
+                                <img src="Camp Activities/1.jpg" onerror="handleCardImgError(this, 'Camp Activities')" alt="Camp Activities" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
                                     <i class="fa-solid fa-icons text-5xl mb-3 text-emerald-400/60"></i>
                                     <span class="text-sm font-semibold text-slate-300">Camp Activities Folder</span>
                                 </div>
@@ -459,23 +449,23 @@
                     </div>
                 </div>
 
-                <!-- CATEGORY 3: PAST RETREATS -->
+                <!-- CATEGORY 3: PAST RETREATS (Single Consolidated Album) -->
                 <div id="gallery-category-past" class="gallery-category-panel hidden space-y-8">
-                    <div class="max-w-2xl mx-auto">
+                    <div class="max-w-xl mx-auto">
                         <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-purple-500/50 transition cursor-pointer" onclick="openGalleryModal('Past Retreats', 'Past Retreats')">
-                            <div class="h-64 sm:h-72 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-purple-400 transition relative">
-                                <img src="Past Retreats/1.jpg" onerror="handleCardImgError(this, 'Past Retreats')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
-                                    <i class="fa-solid fa-users text-5xl mb-3 text-purple-400/60"></i>
+                            <div class="h-64 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-purple-400 transition relative overflow-hidden">
+                                <img src="Past Retreats/1.jpg" onerror="handleCardImgError(this, 'Past Retreats')" alt="Past Retreats" class="relative z-10 w-full h-full object-cover">
+                                <div class="absolute inset-0 z-0 flex flex-col items-center justify-center bg-slate-950/90">
+                                    <i class="fa-solid fa-camera-retro text-5xl mb-3 text-purple-400/60"></i>
                                     <span class="text-sm font-semibold text-slate-300">Past Retreats Folder</span>
                                 </div>
                             </div>
                             <div class="p-5 bg-slate-950/80 flex justify-between items-center">
                                 <div>
                                     <h4 class="text-base font-bold text-white">Past Retreats</h4>
-                                    <p class="text-xs text-slate-400">Memories & highlights from all past GMCLA retreats</p>
+                                    <p class="text-xs text-slate-400">Favorite moments & group photos from retreats past</p>
                                 </div>
-                                <span class="text-xs text-purple-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-images"></i> View Folder Photos</span>
+                                <span class="text-xs text-purple-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-images"></i> View Album</span>
                             </div>
                         </div>
                     </div>
@@ -487,29 +477,29 @@
         <!-- Interactive Multi-Photo Lightbox Modal -->
         <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4" onclick="closeLightbox()">
             <div class="max-w-5xl w-full bg-slate-900 border border-slate-700 rounded-3xl p-4 sm:p-6 space-y-4 relative shadow-2xl" onclick="event.stopPropagation()">
-                
+
                 <!-- Modal Header -->
                 <div class="flex justify-between items-center border-b border-slate-800 pb-3">
                     <div class="flex items-center space-x-3">
                         <h3 id="lightbox-title" class="text-lg font-bold text-white font-heading">Photo View</h3>
                         <span id="lightbox-counter" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-slate-800 text-amber-400 border border-slate-700">Photo 1</span>
                     </div>
-                    <button onclick="closeLightbox()" class="text-slate-400 hover:text-white text-xl p-1.5 rounded-xl hover:bg-slate-800 transition">
+                    <button onclick="closeLightbox()" class="text-slate-400 hover:text-white text-xl p-1.5 rounded-xl hover:bg-slate-800 transition" aria-label="Close gallery viewer">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
 
                 <!-- Main Image Display Container with Navigation Controls -->
                 <div class="relative rounded-2xl overflow-hidden bg-slate-950 min-h-[350px] max-h-[75vh] flex items-center justify-center p-2">
-                    
+
                     <!-- Left Arrow Button -->
-                    <button onclick="navigatePhoto(-1)" class="absolute left-3 z-10 p-3 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-700 hover:border-amber-400/50 shadow-lg transition hover:scale-110">
+                    <button onclick="navigatePhoto(-1)" class="absolute left-3 z-10 p-3 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-700 hover:border-amber-400/50 shadow-lg transition hover:scale-110" aria-label="Previous photo">
                         <i class="fa-solid fa-chevron-left text-lg"></i>
                     </button>
 
                     <!-- Image Element -->
                     <img id="lightbox-img" src="" alt="Gallery Image" class="max-w-full max-h-[70vh] object-contain rounded-xl transition-all duration-200" />
-                    
+
                     <!-- Placeholder when photo is not found -->
                     <div id="lightbox-placeholder" class="text-center p-8 text-slate-500 hidden">
                         <i class="fa-solid fa-folder-open text-5xl mb-3 text-amber-400/60"></i>
@@ -518,7 +508,7 @@
                     </div>
 
                     <!-- Right Arrow Button -->
-                    <button onclick="navigatePhoto(1)" class="absolute right-3 z-10 p-3 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-700 hover:border-amber-400/50 shadow-lg transition hover:scale-110">
+                    <button onclick="navigatePhoto(1)" class="absolute right-3 z-10 p-3 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white border border-slate-700 hover:border-amber-400/50 shadow-lg transition hover:scale-110" aria-label="Next photo">
                         <i class="fa-solid fa-chevron-right text-lg"></i>
                     </button>
                 </div>
@@ -532,9 +522,10 @@
             </div>
         </div>
 
+        <!-- CABINS & RATES SECTION -->
         <section id="cabins" class="py-20 bg-slate-950/70 border-y border-slate-800/80">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
+
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Camp Bob Waldorf Lodging</span>
                     <h2 class="text-3xl sm:text-4xl font-bold font-heading mt-2 mb-4">Cabin Structure & Room Tiers</h2>
@@ -542,7 +533,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    
+
                     <!-- Standard Cabins ($200/person) -->
                     <div class="glass-panel rounded-3xl p-6 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition">
                         <div>
@@ -556,9 +547,9 @@
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
-                            
+
                             <p class="text-slate-300 text-sm mb-4 leading-relaxed">Classic shared camp cabins with bunk accommodations. Detached communal restrooms and shower houses located nearby.</p>
-                            
+
                             <div class="space-y-3 mb-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
                                 <h4 class="text-xs uppercase font-bold text-slate-400 flex items-center justify-between">
                                     <span><i class="fa-solid fa-list-ul mr-2 text-amber-400"></i> Available Cabins:</span>
@@ -606,9 +597,9 @@
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
-                            
+
                             <p class="text-slate-300 text-sm mb-4 leading-relaxed">Spacious lodge style cabins featuring the convenience of attached restrooms directly inside the cabin.</p>
-                            
+
                             <div class="space-y-3 mb-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
                                 <h4 class="text-xs uppercase font-bold text-slate-400 flex items-center justify-between">
                                     <span><i class="fa-solid fa-list-ul mr-2 text-emerald-400"></i> Available Cabins:</span>
@@ -650,9 +641,9 @@
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
-                            
+
                             <p class="text-slate-300 text-sm mb-4 leading-relaxed">Cozy multi-room lodge configuration featuring smaller single bed rooms for added privacy and lower capacity.</p>
-                            
+
                             <div class="space-y-3 mb-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
                                 <h4 class="text-xs uppercase font-bold text-slate-400 flex items-center justify-between">
                                     <span><i class="fa-solid fa-bed mr-2 text-rose-400"></i> Room Breakdown:</span>
@@ -692,9 +683,9 @@
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
-                            
+
                             <p class="text-slate-300 text-sm mb-4 leading-relaxed">Attached to the Teen Center complex. Features small 2-3 bed rooms reserved as a unit with access to remote restrooms.</p>
-                            
+
                             <div class="space-y-3 mb-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
                                 <h4 class="text-xs uppercase font-bold text-slate-400 flex items-center justify-between">
                                     <span><i class="fa-solid fa-door-closed mr-2 text-purple-400"></i> Room Breakdown:</span>
@@ -734,9 +725,9 @@
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
-                            
+
                             <p class="text-slate-300 text-sm mb-4 leading-relaxed">Located inside the Main Lodge. Features a central living room, small kitchen, and 2 attached bathrooms.</p>
-                            
+
                             <div class="space-y-3 mb-6 bg-slate-950/80 p-4 rounded-2xl border border-slate-800">
                                 <h4 class="text-xs uppercase font-bold text-slate-400 flex items-center justify-between">
                                     <span><i class="fa-solid fa-couch mr-2 text-amber-400"></i> Main Lodge Bedrooms:</span>
@@ -767,9 +758,10 @@
             </div>
         </section>
 
+        <!-- CAMP MAP SECTION -->
         <section id="map" class="py-20 bg-slate-900/60 border-b border-slate-800">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
+
                 <div class="text-center max-w-3xl mx-auto mb-10">
                     <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Camp Bob Waldorf Grounds</span>
                     <h2 class="text-3xl sm:text-4xl font-bold font-heading mt-1 mb-3">Camp Map & Boundaries</h2>
@@ -777,7 +769,7 @@
                 </div>
 
                 <div class="glass-panel p-4 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl">
-                    
+
                     <!-- Legend Banner -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6 p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs font-medium">
                         <div class="flex items-center space-x-3">
@@ -803,7 +795,7 @@
                         <h3 class="text-white font-bold font-heading text-lg sm:text-xl mb-4 tracking-wide text-amber-400">
                             <i class="fa-solid fa-map mr-2"></i>Camp Bob Waldorf Map
                         </h3>
-                        <img src="Camp Map.jpg" alt="Camp Bob Waldorf Map" class="w-full h-auto rounded-xl border border-slate-800 shadow-2xl object-contain max-h-[750px] mx-auto" />
+                        <img src="Camp Map.jpg" onerror="this.onerror=null; this.src='https://placehold.co/1200x680/0f172a/f59e0b?text=Camp+Bob+Waldorf+Map+%28Camp+Map.jpg%29';" alt="Camp Bob Waldorf Map" class="w-full h-auto rounded-xl border border-slate-800 shadow-2xl object-contain max-h-[750px] mx-auto" />
                     </div>
 
                     <div class="mt-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm flex items-start space-x-3">
@@ -818,9 +810,10 @@
             </div>
         </section>
 
+        <!-- DAY PASSES SECTION -->
         <section id="passes" class="py-16 bg-slate-900/50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
+
                 <div class="text-center max-w-3xl mx-auto mb-10">
                     <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Commuter Options</span>
                     <h2 class="text-3xl font-bold font-heading mt-1 mb-3">No Overnight / Day Pass Options</h2>
@@ -828,7 +821,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                    
+
                     <!-- Full Weekend No Overnight ($160/person) -->
                     <div class="glass-panel p-6 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-sky-500/50 transition">
                         <div>
@@ -838,7 +831,7 @@
                             </div>
                             <h3 class="text-xl font-bold font-heading text-white mb-2">Full Weekend - No Overnight</h3>
                             <p class="text-slate-300 text-sm mb-4 leading-relaxed">Participate in all three days of retreat programming (Friday through Sunday) without staying overnight on-site.</p>
-                            
+
                             <ul class="space-y-2 text-xs text-slate-300 mb-6 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
                                 <li class="flex items-center"><i class="fa-solid fa-check text-sky-400 mr-2"></i> All Full Chorus Rehearsals & Sectionals</li>
                                 <li class="flex items-center"><i class="fa-solid fa-check text-sky-400 mr-2"></i> All Meals Included (Fri Dinner through Sun Lunch)</li>
@@ -860,7 +853,7 @@
                             </div>
                             <h3 class="text-xl font-bold font-heading text-white mb-2">Saturday Only - Full Day Programming</h3>
                             <p class="text-slate-300 text-sm mb-4 leading-relaxed">Packed single-day pass covering Saturday’s high-energy schedule from morning rehearsal to late-night social activities!</p>
-                            
+
                             <ul class="space-y-2 text-xs text-slate-300 mb-6 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
                                 <li class="flex items-center"><i class="fa-solid fa-check text-amber-400 mr-2"></i> Morning & Afternoon Rehearsals</li>
                                 <li class="flex items-center"><i class="fa-solid fa-check text-amber-400 mr-2"></i> Saturday Breakfast, Lunch & Dinner Included</li>
@@ -878,13 +871,14 @@
             </div>
         </section>
 
+        <!-- ITINERARY SECTION -->
         <section id="itinerary" class="py-20 bg-slate-950">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <span class="text-purple-400 text-xs font-bold uppercase tracking-widest">March 5-7 Master Schedule</span>
                     <h2 class="text-3xl sm:text-4xl font-bold font-heading mt-1 mb-2">Retreat Itinerary</h2>
                     <p class="text-slate-400 text-sm">Day-by-day break down of all Retreat programming</p>
-                    
+
                     <!-- Day Tabs -->
                     <div class="flex justify-center gap-2 mt-8 p-1.5 bg-slate-900 rounded-2xl border border-slate-800 max-w-md mx-auto">
                         <button onclick="switchDay('friday')" id="tab-friday" class="itinerary-tab flex-1 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 shadow-md">Fri (Mar 5)</button>
@@ -895,7 +889,7 @@
 
                 <!-- Timeline Container -->
                 <div class="max-w-3xl mx-auto relative pl-6 sm:pl-8 border-l-2 border-slate-800 space-y-8" id="itinerary-content">
-                    
+
                     <!-- FRIDAY MARCH 5 -->
                     <div class="itinerary-day-panel space-y-8" id="day-friday">
                         <div class="relative group">
@@ -1156,6 +1150,7 @@
             </div>
         </section>
 
+        <!-- FAQ SECTION -->
         <section id="faq" class="py-20 bg-slate-950 border-t border-slate-800">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-12">
@@ -1165,7 +1160,7 @@
                 </div>
 
                 <div class="space-y-4" id="faq-accordion">
-                    
+
                     <!-- Scholarships FAQ -->
                     <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
                         <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left font-bold text-lg flex justify-between items-center text-white hover:text-amber-400 transition">
@@ -1365,10 +1360,11 @@
             </div>
         </section>
 
+        <!-- REGISTRATION SECTION -->
         <section id="register" class="py-20 bg-slate-900/70 border-t border-slate-800 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    
+
                     <div class="lg:col-span-5">
                         <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold uppercase mb-4">
                             <span>Official Registration</span>
@@ -1386,8 +1382,8 @@
 
                     <div class="lg:col-span-7">
                         <div class="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-800 shadow-2xl relative" id="registration-card">
-                            
-                            <h3 class="text-2xl font-bold font-heading mb-2 text-white flex items-center justify-between">
+
+                            <h3 class="text-2xl font-bold font-heading mb-2 text-white flex flex-wrap items-center justify-between gap-2">
                                 <span><i class="fa-solid fa-pen-clip text-amber-400 mr-3"></i> Member Registration</span>
                                 <span class="text-xs bg-purple-900/60 text-purple-300 px-3 py-1 rounded-full font-medium border border-purple-700">March 5-7, 2027</span>
                             </h3>
@@ -1406,8 +1402,16 @@
                                 <p class="text-[11px] text-slate-300 pt-1">If you need to change your cabin tier or roommate requests, please contact Micah & David directly at <a href="mailto:retreatcoordinators@membership.gmcla.org" class="underline text-amber-300 font-semibold">retreatcoordinators@membership.gmcla.org</a>.</p>
                             </div>
 
+                            <!-- General Registration / Inventory Error Banner -->
+                            <div id="form-error-banner" class="hidden p-4 mb-6 rounded-2xl bg-amber-950/70 border border-amber-500/60 text-amber-200 text-xs space-y-1">
+                                <div class="font-bold flex items-center text-amber-400 text-sm">
+                                    <i class="fa-solid fa-triangle-exclamation mr-2"></i> <span id="form-error-title">Unable to Submit Registration</span>
+                                </div>
+                                <p id="form-error-text"></p>
+                            </div>
+
                             <form id="retreat-reg-form" onsubmit="handleRegistrationSubmit(event)" class="space-y-6">
-                                
+
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase">First Name *</label>
@@ -1440,327 +1444,28 @@
                                     </select>
                                 </div>
 
-                                <!-- NEW VISUAL INVENTORY LAYOUT -->
+                                <!-- VISUAL LIVE INVENTORY LAYOUT -->
                                 <div>
-                                    <div class="flex items-center justify-between mb-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                         <label class="block text-xs font-semibold text-amber-400 uppercase">Select Accommodation *</label>
-                                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold flex items-center">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span> Live Inventory
-                                        </span>
+                                        <div class="flex items-center gap-2">
+                                            <span id="inventory-sync-badge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold flex items-center">
+                                                <span id="inventory-sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse mr-1.5"></span>
+                                                <span id="inventory-sync-label">Checking Live Availability...</span>
+                                            </span>
+                                            <button type="button" id="inventory-refresh-btn" onclick="fetchLiveInventory()" title="Refresh live availability" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-amber-400 border border-slate-700 transition flex items-center gap-1">
+                                                <i class="fa-solid fa-rotate-right" id="inventory-refresh-icon"></i>
+                                                <span class="hidden sm:inline">Refresh</span>
+                                            </button>
+                                        </div>
                                     </div>
-                                    
-                                    <div class="inventory-scroll pr-2 max-h-[400px] overflow-y-auto space-y-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 shadow-inner">
-                                        
-                                        <!-- Standard Cabins ($200/person) -->
-                                        <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-campground mr-1.5"></i> Standard Cabins ($200)</h4>
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="standard-powhatan" onclick="selectVisualAccommodation('standard-powhatan')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Powhatan</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Standard Cabin</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-emerald-400">14 Beds</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-amber-400">$200</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="standard-shoshone" onclick="selectVisualAccommodation('standard-shoshone')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Shoshone</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Standard Cabin</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-emerald-400">14 Beds</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-amber-400">$200</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="standard-iroquois" onclick="selectVisualAccommodation('standard-iroquois')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Iroquois</h5>
-                                                        <div class="text-[10px] text-purple-400 font-bold">Substance-Free</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-emerald-400">14 Beds</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-amber-400">$200</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="standard-wangari" onclick="selectVisualAccommodation('standard-wangari')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Wangari</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Standard Cabin</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-emerald-400">20 Beds</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-amber-400">$200</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="standard-sequoia" onclick="selectVisualAccommodation('standard-sequoia')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Sequoia</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Standard Cabin</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-emerald-400">20 Beds</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-amber-400">$200</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Cabin Plus - Attached Restroom ($220/person) -->
-                                        <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-house-medical mr-1.5"></i> Cabin Plus ($220)</h4>
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="plus-aztec" onclick="selectVisualAccommodation('plus-aztec')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Aztec</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Attached Restroom</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-emerald-400">15 Beds</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-emerald-400">$220</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="plus-tongva" onclick="selectVisualAccommodation('plus-tongva')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Tongva</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Attached Restroom</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-emerald-400">15 Beds</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-emerald-400">$220</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Witherbee Wolfe Den ($240/person) -->
-                                        <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-house-user mr-1.5"></i> Witherbee Wolfe Den ($240)</h4>
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="witherbee-rm1" onclick="selectVisualAccommodation('witherbee-rm1')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Room 1</h5>
-                                                        <div class="text-[10px] text-rose-400 font-semibold mb-1 leading-tight">Must Reserve Full Room</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-rose-400">$240</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="witherbee-rm2" onclick="selectVisualAccommodation('witherbee-rm2')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Room 2</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Individual Bed Selection</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-emerald-400">5 Beds</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-rose-400">$240</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="witherbee-rm3" onclick="selectVisualAccommodation('witherbee-rm3')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Room 3</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Individual Bed Selection</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-emerald-400">7 Beds</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-rose-400">$240</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Semi-Private Basic - Teen Center ($270/person) -->
-                                        <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-door-closed mr-1.5"></i> Semi-Private Basic ($270)</h4>
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="semi-basic-rm1" onclick="selectVisualAccommodation('semi-basic-rm1')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Room 1</h5>
-                                                        <div class="text-[10px] text-rose-400 font-semibold mb-1 leading-tight">Must Reserve Full Room</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-purple-400">$270</span>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="semi-basic-rm2" onclick="selectVisualAccommodation('semi-basic-rm2')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Room 2</h5>
-                                                        <div class="text-[10px] text-rose-400 font-semibold mb-1 leading-tight">Must Reserve Full Room</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-[11px] font-bold text-emerald-400">1 Room (2 Beds)</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-purple-400">$270</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="semi-basic-rm3" onclick="selectVisualAccommodation('semi-basic-rm3')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Room 3</h5>
-                                                        <div class="text-[10px] text-rose-400 font-semibold mb-1 leading-tight">Must Reserve Full Room</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-[11px] font-bold text-emerald-400">1 Room (2 Beds)</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-purple-400">$270</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Semi-Private Plus - Main Lodge ($285/person) -->
-                                        <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-couch mr-1.5"></i> Semi-Private Plus ($285)</h4>
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="semi-plus-rm1" onclick="selectVisualAccommodation('semi-plus-rm1')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Bedroom 1</h5>
-                                                        <div class="text-[10px] text-rose-400 font-semibold mb-1 leading-tight">Must Reserve Full Room</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-amber-400">$285</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="semi-plus-rm2" onclick="selectVisualAccommodation('semi-plus-rm2')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Bedroom 2</h5>
-                                                        <div class="text-[10px] text-rose-400 font-semibold mb-1 leading-tight">Must Reserve Full Room</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-[11px] font-bold text-emerald-400">1 Room (2 Beds)</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-amber-400">$285</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="semi-plus-rm3" onclick="selectVisualAccommodation('semi-plus-rm3')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Bedroom 3</h5>
-                                                        <div class="text-[10px] text-rose-400 font-semibold mb-1 leading-tight">Must Reserve Full Room</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-amber-400">$285</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Commuter Day Passes (No Overnight) -->
-                                        <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-ticket mr-1.5"></i> Day Passes (No Overnight)</h4>
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="day-full" onclick="selectVisualAccommodation('day-full')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Full Weekend Pass</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Commuter Option</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-sky-400">Unlimited</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-sky-400">$160</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="day-sat" onclick="selectVisualAccommodation('day-sat')">
-                                                    <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
-                                                    <div class="pr-5">
-                                                        <h5 class="font-bold text-white text-sm mb-0.5">Saturday Only Pass</h5>
-                                                        <div class="text-[10px] text-slate-400 font-medium">Commuter Option</div>
-                                                    </div>
-                                                    <div class="flex items-end justify-between mt-3">
-                                                        <div class="flex flex-col">
-                                                            <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
-                                                            <span class="text-xs font-bold text-sky-400">Unlimited</span>
-                                                        </div>
-                                                        <span class="text-sm font-black text-amber-400">$85</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
+                                    <div id="inventory-sync-note" class="hidden mb-2.5 px-3 py-2 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-[11px] flex items-center justify-between gap-2">
+                                        <span id="inventory-sync-note-text">Unable to reach live inventory right now.</span>
+                                        <button type="button" onclick="fetchLiveInventory()" class="text-amber-300 hover:underline font-bold flex-shrink-0">Retry</button>
                                     </div>
-                                    
-                                    <!-- Hidden Select containing exact backend logic values -->
-                                    <select id="reg-room-select" onchange="handleRoomSelectChange()" class="absolute opacity-0 w-0 h-0 pointer-events-none -z-10" tabindex="-1">
+
+                                    <!-- Hidden synced dropdown (validated manually inside handleRegistrationSubmit) -->
+                                    <select id="reg-room-select" onchange="handleRoomSelectChange()" class="hidden" aria-hidden="true" tabindex="-1">
                                         <option value="" data-price="0" data-beds="1">-- Select Specific Room / Cabin / Pass --</option>
                                         <optgroup label="Standard Cabins ($200/person)">
                                             <option value="standard-powhatan" data-price="200" data-beds="1">Powhatan (Standard Cabin - $200/person)</option>
@@ -1793,9 +1498,325 @@
                                             <option value="day-sat" data-price="85" data-beds="1">Saturday Only Full Day Pass ($85/person)</option>
                                         </optgroup>
                                     </select>
+
+                                    <div id="inventory-grid-wrapper" class="inventory-scroll pr-2 max-h-[400px] overflow-y-auto space-y-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 shadow-inner transition-opacity duration-200">
+
+                                        <!-- Tier 1: Standard Cabins -->
+                                        <div class="space-y-2.5">
+                                            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amber-400 border-b border-slate-800 pb-1.5">
+                                                <span><i class="fa-solid fa-campground mr-1.5"></i> Standard Cabins</span>
+                                                <span class="text-slate-300">$200 / person</span>
+                                            </div>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                                <button type="button" onclick="selectVisualAccommodation('standard-powhatan')" data-val="standard-powhatan" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Powhatan
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Standard • Shared Bath</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">14 Beds</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('standard-shoshone')" data-val="standard-shoshone" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Shoshone
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Standard • Shared Bath</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">14 Beds</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('standard-iroquois')" data-val="standard-iroquois" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-purple-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Iroquois
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-purple-300 font-medium">Alcohol & Substance-Free</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">14 Beds</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('standard-wangari')" data-val="standard-wangari" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Wangari
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Standard • Shared Bath</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">20 Beds</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('standard-sequoia')" data-val="standard-sequoia" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition flex items-center justify-between gap-2 sm:col-span-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Sequoia
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Standard • Shared Bath</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">20 Beds</span>
+                                                    </div>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tier 2: Cabin Plus -->
+                                        <div class="space-y-2.5">
+                                            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-400 border-b border-slate-800 pb-1.5">
+                                                <span><i class="fa-solid fa-house-chimney mr-1.5"></i> Cabin Plus • Attached Bath</span>
+                                                <span class="text-slate-300">$220 / person</span>
+                                            </div>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                                <button type="button" onclick="selectVisualAccommodation('plus-aztec')" data-val="plus-aztec" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Aztec
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Attached Restroom</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">15 Beds</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('plus-tongva')" data-val="plus-tongva" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Tongva
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Attached Restroom</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">15 Beds</span>
+                                                    </div>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tier 3: Witherbee Wolfe Den -->
+                                        <div class="space-y-2.5">
+                                            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-rose-400 border-b border-slate-800 pb-1.5">
+                                                <span><i class="fa-solid fa-bed mr-1.5"></i> Witherbee Wolfe Den</span>
+                                                <span class="text-slate-300">$240 / person</span>
+                                            </div>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                                <button type="button" onclick="selectVisualAccommodation('witherbee-rm1')" data-val="witherbee-rm1" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-rose-400/60 transition flex items-center justify-between gap-2 sm:col-span-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Witherbee Room 1
+                                                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700 font-semibold uppercase">Full Room</span>
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Must reserve all 3 beds together</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('witherbee-rm2')" data-val="witherbee-rm2" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-rose-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Witherbee Room 2
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Individual Bed</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">5 Beds</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('witherbee-rm3')" data-val="witherbee-rm3" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-rose-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Witherbee Room 3
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Individual Bed</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">7 Beds</span>
+                                                    </div>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tier 4: Semi-Private Basic -->
+                                        <div class="space-y-2.5">
+                                            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-purple-400 border-b border-slate-800 pb-1.5">
+                                                <span><i class="fa-solid fa-door-closed mr-1.5"></i> Semi-Private Basic • Teen Center</span>
+                                                <span class="text-slate-300">$270 / person</span>
+                                            </div>
+                                            <div class="grid grid-cols-1 gap-2.5">
+                                                <button type="button" onclick="selectVisualAccommodation('semi-basic-rm1')" data-val="semi-basic-rm1" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-purple-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Semi-Private Basic Room 1
+                                                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700 font-semibold uppercase">Full Room</span>
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Remote Bath • Reserve all 3 beds together</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('semi-basic-rm2')" data-val="semi-basic-rm2" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-purple-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Semi-Private Basic Room 2
+                                                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700 font-semibold uppercase">Full Room</span>
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Remote Bath • Reserve all 2 beds together</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">1 Room (2 Beds)</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('semi-basic-rm3')" data-val="semi-basic-rm3" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-purple-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Semi-Private Basic Room 3
+                                                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700 font-semibold uppercase">Full Room</span>
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Remote Bath • Reserve all 2 beds together</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">1 Room (2 Beds)</span>
+                                                    </div>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tier 5: Semi-Private Plus -->
+                                        <div class="space-y-2.5">
+                                            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amber-400 border-b border-slate-800 pb-1.5">
+                                                <span><i class="fa-solid fa-couch mr-1.5"></i> Semi-Private Plus • Main Lodge</span>
+                                                <span class="text-slate-300">$285 / person</span>
+                                            </div>
+                                            <div class="grid grid-cols-1 gap-2.5">
+                                                <button type="button" onclick="selectVisualAccommodation('semi-plus-rm1')" data-val="semi-plus-rm1" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Main Lodge Bedroom 1
+                                                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700 font-semibold uppercase">Full Room</span>
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">2 Shared Baths • Reserve all 3 beds together</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('semi-plus-rm2')" data-val="semi-plus-rm2" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Main Lodge Bedroom 2
+                                                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700 font-semibold uppercase">Full Room</span>
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">2 Shared Baths • Reserve all 2 beds together</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">1 Room (2 Beds)</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('semi-plus-rm3')" data-val="semi-plus-rm3" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Main Lodge Bedroom 3
+                                                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700 font-semibold uppercase">Full Room</span>
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">2 Shared Baths • Reserve all 3 beds together</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Left</span>
+                                                        <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
+                                                    </div>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tier 6: Commuter Day Passes -->
+                                        <div class="space-y-2.5">
+                                            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-sky-400 border-b border-slate-800 pb-1.5">
+                                                <span><i class="fa-solid fa-car-side mr-1.5"></i> Commuter Passes • No Overnight</span>
+                                            </div>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                                <button type="button" onclick="selectVisualAccommodation('day-full')" data-val="day-full" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-sky-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Full Weekend Pass
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Fri–Sun • $160 / person</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Access</span>
+                                                        <span class="text-xs font-bold text-sky-400">Unlimited</span>
+                                                    </div>
+                                                </button>
+
+                                                <button type="button" onclick="selectVisualAccommodation('day-sat')" data-val="day-sat" class="acc-card text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-sky-400/60 transition flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                            Saturday Only Pass
+                                                            <i class="acc-check fa-solid fa-circle-check text-amber-400 opacity-0 transition-opacity text-xs"></i>
+                                                        </div>
+                                                        <div class="text-[10px] text-slate-400">Sat Full Day • $85 / person</div>
+                                                    </div>
+                                                    <div class="flex flex-col items-end flex-shrink-0">
+                                                        <span class="text-[10px] text-slate-500 uppercase">Access</span>
+                                                        <span class="text-xs font-bold text-sky-400">Unlimited</span>
+                                                    </div>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                    </div>
                                 </div>
 
-                                <!-- Dynamic Roommates Input Fields for Rooms with 3 or fewer beds -->
+                                <!-- Dynamic Roommates Input Fields for Rooms with 2–3 beds -->
                                 <div id="roommates-container" class="space-y-4 hidden"></div>
 
                                 <!-- Dynamic Required Checkboxes for Multi-person Room Reservations -->
@@ -1865,18 +1886,18 @@
                                 <p class="text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
                                     Thank you! Your retreat registration has been received. Your individual payment option will become available in the Chorus Connection Payment Center soon.
                                 </p>
-                                
+
                                 <div class="p-4 bg-slate-950 rounded-2xl border border-slate-800 text-left max-w-md mx-auto text-xs text-slate-300 space-y-2">
-                                    <div class="flex justify-between border-b border-slate-800 pb-2">
-                                        <span class="text-slate-400">Registered Email(s):</span>
-                                        <span class="font-bold text-amber-400" id="confirmed-email">--</span>
+                                    <div class="flex justify-between gap-3 border-b border-slate-800 pb-2">
+                                        <span class="text-slate-400 flex-shrink-0">Registered Email(s):</span>
+                                        <span class="font-bold text-amber-400 text-right break-all" id="confirmed-email">--</span>
                                     </div>
-                                    <div class="flex justify-between border-b border-slate-800 pb-2">
-                                        <span class="text-slate-400">Reserved Accommodation:</span>
-                                        <span class="font-bold text-white" id="confirmed-room">--</span>
+                                    <div class="flex justify-between gap-3 border-b border-slate-800 pb-2">
+                                        <span class="text-slate-400 flex-shrink-0">Reserved Accommodation:</span>
+                                        <span class="font-bold text-white text-right" id="confirmed-room">--</span>
                                     </div>
-                                    <div class="flex justify-between">
-                                        <span class="text-slate-400">Rate:</span>
+                                    <div class="flex justify-between gap-3">
+                                        <span class="text-slate-400 flex-shrink-0">Rate:</span>
                                         <span class="font-bold text-emerald-400" id="confirmed-total">$0</span>
                                     </div>
                                 </div>
@@ -1894,6 +1915,7 @@
         </section>
     </main>
 
+    <!-- Footer -->
     <footer class="bg-slate-950 border-t border-slate-800 py-12 text-slate-400 text-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
             <div class="flex items-center justify-center space-x-3">
@@ -1909,41 +1931,6 @@
         </div>
     </footer>
 
-    <!-- Google Sheets Setup Modal -->
-    <div id="sheets-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="max-w-2xl w-full bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-4">
-                <h3 class="text-xl font-bold text-white font-heading flex items-center gap-2">
-                    <i class="fa-solid fa-table text-emerald-400"></i> Google Sheets Database Sync Setup
-                </h3>
-                <button onclick="closeSheetsModal()" class="text-slate-400 hover:text-white text-lg">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="text-xs text-slate-300 space-y-4">
-                <p>Follow these quick steps to log all live registrations straight into a Google Sheet:</p>
-                
-                <ol class="list-decimal pl-4 space-y-2 text-slate-300">
-                    <li>Create a new Google Sheet named <strong>"GMCLA Retreat Registrations 2027"</strong>.</li>
-                    <li>Go to <strong>Extensions > Apps Script</strong>.</li>
-                    <li>Paste the webhook script and deploy as a Web App with access set to <em>"Anyone"</em>.</li>
-                    <li>Copy your Web App Webhook URL and paste it below.</li>
-                </ol>
-
-                <div>
-                    <label class="block font-bold text-amber-400 mb-1">Google Apps Script Webhook URL:</label>
-                    <input type="text" id="webhook-url-input" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-xs" placeholder="https://script.google.com/macros/s/.../exec">
-                </div>
-            </div>
-
-            <div class="flex justify-end space-x-3 pt-4 border-t border-slate-800">
-                <button onclick="closeSheetsModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold">Close</button>
-                <button onclick="saveWebhookUrl()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">Save Webhook URL</button>
-            </div>
-        </div>
-    </div>
-
     <!-- JavaScript Application Logic -->
     <script>
         const SUPPORTED_EXTENSIONS = ['jpg', 'JPG', 'jpeg', 'JPEG', 'png', 'PNG'];
@@ -1951,7 +1938,7 @@
         // Gallery Card Thumbnail Error Handler
         function handleCardImgError(img, folder) {
             if (!img.dataset.extStep) img.dataset.extStep = '0';
-            let step = parseInt(img.dataset.extStep);
+            let step = parseInt(img.dataset.extStep, 10);
             step++;
             img.dataset.extStep = step.toString();
 
@@ -1978,13 +1965,16 @@
         }
 
         // Cabin Sub-category Filter
-        function filterCabinSub(sub) {
+        function filterCabinSub(sub, clickedBtn) {
             document.querySelectorAll('.cabin-sub-btn').forEach(btn => {
                 btn.classList.remove('bg-slate-800', 'text-amber-400', 'font-bold');
                 btn.classList.add('bg-slate-900', 'text-slate-300');
             });
-            event.target.classList.add('bg-slate-800', 'text-amber-400', 'font-bold');
-            event.target.classList.remove('bg-slate-900', 'text-slate-300');
+            const targetBtn = clickedBtn || (window.event && window.event.target);
+            if (targetBtn) {
+                targetBtn.classList.add('bg-slate-800', 'text-amber-400', 'font-bold');
+                targetBtn.classList.remove('bg-slate-900', 'text-slate-300');
+            }
 
             const cards = document.querySelectorAll('.cabin-photo-card');
             cards.forEach(card => {
@@ -1999,14 +1989,15 @@
         // Multi-Photo Lightbox Logic with Smart Dynamic Extension & Folder Limit Detection
         let galleryCurrentFolder = '';
         let galleryCurrentIndex = 1;
-        let galleryFolderMax = {}; 
-        let galleryFolderExt = {}; 
+        let galleryFolderMax = {}; // Caches detected max photos per folder: { 'Aztec': 6 }
+        let galleryFolderExt = {}; // Caches working extension per folder: { 'Aztec': 'JPG' }
         let currentExtIndex = 0;
 
         function openGalleryModal(title, folderPath) {
             galleryCurrentFolder = folderPath;
             galleryCurrentIndex = 1;
-            
+
+            // Clear prior zero-cache on explicit user click so it re-verifies
             if (galleryFolderMax[folderPath] === 0) {
                 delete galleryFolderMax[folderPath];
             }
@@ -2037,8 +2028,9 @@
                 counterEl.innerText = `Photo ${galleryCurrentIndex}`;
             }
 
+            // Determine extensions order to try
             const preferredExt = galleryFolderExt[galleryCurrentFolder];
-            let extsToTry = preferredExt 
+            const extsToTry = preferredExt
                 ? [preferredExt, ...SUPPORTED_EXTENSIONS.filter(e => e !== preferredExt)]
                 : SUPPORTED_EXTENSIONS;
 
@@ -2046,6 +2038,7 @@
 
             function tryNextExtension() {
                 if (currentExtIndex >= extsToTry.length) {
+                    // All extensions failed for this index
                     if (galleryCurrentIndex > 1) {
                         const maxFound = galleryCurrentIndex - 1;
                         galleryFolderMax[galleryCurrentFolder] = maxFound;
@@ -2062,7 +2055,7 @@
                         imgEl.classList.add('hidden');
                         placeholderEl.classList.remove('hidden');
                         placeholderText.innerText = `No photos found in folder "${galleryCurrentFolder}".`;
-                        counterEl.innerText = `No Photos`;
+                        counterEl.innerText = 'No Photos';
                     }
                     return;
                 }
@@ -2076,7 +2069,7 @@
                 };
 
                 imgEl.onload = function() {
-                    galleryFolderExt[galleryCurrentFolder] = ext; 
+                    galleryFolderExt[galleryCurrentFolder] = ext;
                     imgEl.classList.remove('hidden');
                     placeholderEl.classList.add('hidden');
                 };
@@ -2089,8 +2082,7 @@
 
         function navigatePhoto(direction) {
             const knownMax = galleryFolderMax[galleryCurrentFolder];
-            
-            if (knownMax === 0) return; 
+            if (knownMax === 0) return;
 
             if (knownMax) {
                 galleryCurrentIndex += direction;
@@ -2108,6 +2100,7 @@
             document.getElementById('gallery-lightbox').classList.add('hidden');
         }
 
+        // Keyboard Arrow & Escape Navigation Listener
         document.addEventListener('keydown', function(event) {
             const lightbox = document.getElementById('gallery-lightbox');
             if (lightbox && !lightbox.classList.contains('hidden')) {
@@ -2121,40 +2114,63 @@
             }
         });
 
-        // NEW: Visual Grid Accommodation Selection Logic
+        // Visual Grid Accommodation Selection Logic
+        function clearAccommodationSelection() {
+            const select = document.getElementById('reg-room-select');
+            select.value = '';
+            document.querySelectorAll('.acc-card').forEach(c => {
+                c.classList.remove('border-amber-400', 'bg-slate-900', 'shadow-[0_0_15px_rgba(245,158,11,0.15)]');
+                c.classList.add('border-slate-800');
+                const check = c.querySelector('.acc-check');
+                if (check) check.classList.add('opacity-0');
+            });
+            document.getElementById('roommates-container').innerHTML = '';
+            document.getElementById('roommates-container').classList.add('hidden');
+            document.getElementById('multi-room-checkboxes').classList.add('hidden');
+            const chkPerm = document.getElementById('chk-permission');
+            const chkPay = document.getElementById('chk-payment');
+            if (chkPerm) { chkPerm.required = false; chkPerm.checked = false; }
+            if (chkPay) { chkPay.required = false; chkPay.checked = false; }
+            document.getElementById('total-price-display').innerText = '$0';
+        }
+
         function selectVisualAccommodation(val) {
+            const roomState = currentInventory[val];
+            if (roomState && roomState.type !== 'unlimited' && roomState.count <= 0) {
+                return;
+            }
+
             // Reset visual states for all cards
             document.querySelectorAll('.acc-card').forEach(c => {
                 c.classList.remove('border-amber-400', 'bg-slate-900', 'shadow-[0_0_15px_rgba(245,158,11,0.15)]');
                 c.classList.add('border-slate-800');
                 const check = c.querySelector('.acc-check');
-                if(check) check.classList.add('opacity-0');
+                if (check) check.classList.add('opacity-0');
             });
-            
+
             // Highlight the selected card
             const card = document.querySelector(`.acc-card[data-val="${val}"]`);
             if (card) {
                 card.classList.remove('border-slate-800');
                 card.classList.add('border-amber-400', 'bg-slate-900', 'shadow-[0_0_15px_rgba(245,158,11,0.15)]');
                 const check = card.querySelector('.acc-check');
-                if(check) check.classList.remove('opacity-0');
+                if (check) check.classList.remove('opacity-0');
             }
 
-            // Sync with hidden select dropdown to trigger existing logic
+            hideFormError();
+
+            // Sync with hidden select dropdown to trigger roommate & pricing logic
             const select = document.getElementById('reg-room-select');
             select.value = val;
-            handleRoomSelectChange(); 
+            handleRoomSelectChange();
         }
 
         // Room Select Price & Multi-bed Roommate Field Generator
         function handleRoomSelectChange() {
             const select = document.getElementById('reg-room-select');
-            // If nothing is selected (e.g., initial load), exit early
-            if(select.selectedIndex < 0 || select.value === "") return;
-
             const selectedOpt = select.options[select.selectedIndex];
             const price = parseFloat(selectedOpt.getAttribute('data-price')) || 0;
-            const beds = parseInt(selectedOpt.getAttribute('data-beds')) || 1;
+            const beds = parseInt(selectedOpt.getAttribute('data-beds'), 10) || 1;
 
             const roommatesContainer = document.getElementById('roommates-container');
             const checkboxesContainer = document.getElementById('multi-room-checkboxes');
@@ -2164,7 +2180,7 @@
             if (price > 0) {
                 document.getElementById('total-price-display').innerText = `$${price}/person`;
             } else {
-                document.getElementById('total-price-display').innerText = `$0`;
+                document.getElementById('total-price-display').innerText = '$0';
             }
 
             if (beds > 1 && beds <= 3) {
@@ -2177,7 +2193,7 @@
 
                 for (let i = 2; i <= beds; i++) {
                     html += `
-                        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 shadow-inner">
+                        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
                             <h4 class="text-xs font-bold uppercase text-amber-400 flex items-center gap-1.5">
                                 <i class="fa-solid fa-user-plus"></i> Person ${i} Details
                             </h4>
@@ -2242,16 +2258,16 @@
             activeTab.classList.remove('text-slate-400');
         }
 
-        // Select Tier Quick Link
+        // Select Tier Quick Link (picks the first available option in that tier)
         function selectTierInForm(tierVal) {
             const select = document.getElementById('reg-room-select');
             for (let i = 0; i < select.options.length; i++) {
-                if (select.options[i].value.startsWith(tierVal)) {
-                    // Update visual selection instead of raw index
-                    selectVisualAccommodation(select.options[i].value);
-                    
-                    // Optional: Smoothly scroll to the inventory area if invoked from a quick link
-                    document.getElementById('reg-room-select').scrollIntoView({behavior: 'smooth', block: 'center'});
+                const opt = select.options[i];
+                if (opt.value.startsWith(tierVal) && !opt.disabled) {
+                    selectVisualAccommodation(opt.value);
+                    setTimeout(() => {
+                        document.getElementById('inventory-grid-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 100);
                     break;
                 }
             }
@@ -2267,7 +2283,7 @@
         function toggleFaq(btn) {
             const content = btn.nextElementSibling;
             const icon = btn.querySelector('.fa-chevron-down');
-            
+
             if (content.style.maxHeight && content.style.maxHeight !== '0px') {
                 content.style.maxHeight = '0px';
                 if (icon) icon.style.transform = 'rotate(0deg)';
@@ -2277,27 +2293,10 @@
             }
         }
 
-        // Google Sheets Modal Functions
-        function openSheetsModal() {
-            document.getElementById('sheets-modal').classList.remove('hidden');
-            document.getElementById('webhook-url-input').value = localStorage.getItem('gmcla_webhook_url') || '';
-        }
+        // Live Google Sheets Production Backend Endpoint
+        const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxDgk1x1p1NEumOAJtZEdqHBb57ZqhuI2ZiM7IZm1O0pkoKinUHD_odjbwTEARN5Xp8/exec';
 
-        function closeSheetsModal() {
-            document.getElementById('sheets-modal').classList.add('hidden');
-        }
-
-        function saveWebhookUrl() {
-            const url = document.getElementById('webhook-url-input').value.trim();
-            localStorage.setItem('gmcla_webhook_url', url);
-            alert('Google Sheets Webhook URL saved successfully!');
-            closeSheetsModal();
-        }
-
-        // Registration Submission Logic & Local Inventory
-        let existingRegistrations = JSON.parse(localStorage.getItem('gmcla_registered_emails') || '[]');
-
-        // --- NEW: Local Inventory Tracking System ---
+        // Authoritative baseline capacities (overwritten live from Google Sheets on page load)
         const initialInventory = {
             'standard-powhatan': { count: 14, text: 'Beds', type: 'bed' },
             'standard-shoshone': { count: 14, text: 'Beds', type: 'bed' },
@@ -2319,9 +2318,60 @@
             'day-sat': { count: 'Unlimited', text: '', type: 'unlimited' }
         };
 
+        let currentInventory = JSON.parse(JSON.stringify(initialInventory));
+        let isSubmitting = false;
+
+        // Inline Error Banner Helpers
+        function showFormError(title, message) {
+            document.getElementById('duplicate-error-banner').classList.add('hidden');
+            const banner = document.getElementById('form-error-banner');
+            document.getElementById('form-error-title').innerText = title;
+            document.getElementById('form-error-text').innerText = message;
+            banner.classList.remove('hidden');
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideFormError() {
+            document.getElementById('form-error-banner').classList.add('hidden');
+        }
+
+        function setSyncBadge(state, labelText, noteText = '') {
+            const badge = document.getElementById('inventory-sync-badge');
+            const dot = document.getElementById('inventory-sync-dot');
+            const label = document.getElementById('inventory-sync-label');
+            const refreshIcon = document.getElementById('inventory-refresh-icon');
+            const note = document.getElementById('inventory-sync-note');
+            const noteTextEl = document.getElementById('inventory-sync-note-text');
+            const wrapper = document.getElementById('inventory-grid-wrapper');
+
+            if (state === 'loading') {
+                badge.className = 'text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold flex items-center';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse mr-1.5';
+                refreshIcon.classList.add('fa-spin');
+                note.classList.add('hidden');
+                wrapper.classList.add('opacity-70');
+            } else if (state === 'live') {
+                badge.className = 'text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold flex items-center';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5';
+                refreshIcon.classList.remove('fa-spin');
+                note.classList.add('hidden');
+                wrapper.classList.remove('opacity-70');
+            } else {
+                badge.className = 'text-[10px] px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30 font-bold flex items-center';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400 mr-1.5';
+                refreshIcon.classList.remove('fa-spin');
+                noteTextEl.innerText = noteText || 'Unable to reach live inventory right now. Please tap Retry before registering.';
+                note.classList.remove('hidden');
+                wrapper.classList.remove('opacity-70');
+            }
+
+            label.innerText = labelText;
+        }
+
         function updateInventoryUI() {
-            let currentInventory = JSON.parse(localStorage.getItem('gmcla_inventory')) || initialInventory;
-            
+            const roomSelect = document.getElementById('reg-room-select');
+            const selectedVal = roomSelect.value;
+
             for (const [roomVal, data] of Object.entries(currentInventory)) {
                 const card = document.querySelector(`.acc-card[data-val="${roomVal}"]`);
                 if (card) {
@@ -2330,50 +2380,106 @@
                         if (data.type === 'unlimited') {
                             countSpan.innerText = 'Unlimited';
                             countSpan.className = 'text-xs font-bold text-sky-400';
+                            card.classList.remove('opacity-50', 'pointer-events-none', 'grayscale');
                         } else if (data.count > 0) {
-                            countSpan.innerText = `${data.count} ${data.text}`;
+                            const unitLabel = (data.type === 'bed' && data.count === 1) ? 'Bed' : data.text;
+                            countSpan.innerText = `${data.count} ${unitLabel}`;
                             countSpan.className = 'text-[11px] font-bold text-emerald-400';
                             card.classList.remove('opacity-50', 'pointer-events-none', 'grayscale');
                         } else {
                             countSpan.innerText = 'SOLD OUT';
                             countSpan.className = 'text-xs font-black text-rose-500';
-                            // Visually disable the card
                             card.classList.add('opacity-50', 'pointer-events-none', 'grayscale');
-                            card.classList.remove('border-amber-400', 'bg-slate-900');
-                        }
-                    }
-                    
-                    // Also disable the hidden select option so it cannot be forced
-                    const selectOpt = document.querySelector(`#reg-room-select option[value="${roomVal}"]`);
-                    if (selectOpt && data.count === 0) {
-                        selectOpt.disabled = true;
-                        if (!selectOpt.text.includes('(SOLD OUT)')) {
-                            selectOpt.text = `(SOLD OUT) ${selectOpt.text}`;
+                            card.classList.remove('border-amber-400', 'bg-slate-900', 'shadow-[0_0_15px_rgba(245,158,11,0.15)]');
+                            const check = card.querySelector('.acc-check');
+                            if (check) check.classList.add('opacity-0');
                         }
                     }
                 }
+
+                // Keep hidden select options synchronized (and restore if rows are canceled in Sheet)
+                const selectOpt = document.querySelector(`#reg-room-select option[value="${roomVal}"]`);
+                if (selectOpt) {
+                    if (!selectOpt.dataset.origText) {
+                        selectOpt.dataset.origText = selectOpt.text;
+                    }
+                    if (data.type !== 'unlimited' && data.count <= 0) {
+                        selectOpt.disabled = true;
+                        selectOpt.text = `(SOLD OUT) ${selectOpt.dataset.origText}`;
+                    } else {
+                        selectOpt.disabled = false;
+                        selectOpt.text = selectOpt.dataset.origText;
+                    }
+                }
+            }
+
+            // Deselect automatically if the user's selected room just sold out on a refresh
+            if (selectedVal && currentInventory[selectedVal] && currentInventory[selectedVal].type !== 'unlimited' && currentInventory[selectedVal].count <= 0) {
+                clearAccommodationSelection();
             }
         }
 
-        // Run UI update on page load
+        async function fetchLiveInventory() {
+            setSyncBadge('loading', 'Checking Live Availability...');
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+            try {
+                const res = await fetch(`${GOOGLE_SHEETS_URL}?t=${Date.now()}`, {
+                    method: 'GET',
+                    cache: 'no-store',
+                    signal: controller.signal
+                });
+
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+
+                const data = await res.json();
+                if (data && data.result === 'success' && data.inventory) {
+                    currentInventory = data.inventory;
+                    updateInventoryUI();
+                    setSyncBadge('live', 'Live Inventory');
+                } else {
+                    throw new Error((data && data.message) || 'Invalid inventory payload');
+                }
+            } catch (err) {
+                console.error('Live inventory sync error:', err);
+                setSyncBadge(
+                    'error',
+                    'Live Sync Unavailable',
+                    'Could not load live bed counts from Google Sheets. Availability will still be verified when you submit.'
+                );
+            } finally {
+                clearTimeout(timeoutId);
+            }
+        }
+
+        // Initialize baseline UI and immediately sync live counts from Google Sheets
         updateInventoryUI();
+        fetchLiveInventory();
 
-        function handleRegistrationSubmit(e) {
+        async function handleRegistrationSubmit(e) {
             e.preventDefault();
+            if (isSubmitting) return;
 
-            // Check if accommodation was chosen visually
+            hideFormError();
+            const errorBanner = document.getElementById('duplicate-error-banner');
+            errorBanner.classList.add('hidden');
+
+            // Verify accommodation was selected
             const roomSelect = document.getElementById('reg-room-select');
-            if(!roomSelect.value) {
-                alert("Please select an accommodation from the Live Inventory list.");
+            if (!roomSelect.value) {
+                showFormError('Accommodation Required', 'Please select an available cabin, room, or day pass from the Live Inventory list.');
+                document.getElementById('inventory-grid-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
 
             const primaryEmail = document.getElementById('input-email').value.trim().toLowerCase();
-            const errorBanner = document.getElementById('duplicate-error-banner');
-            
             const selectedOpt = roomSelect.options[roomSelect.selectedIndex];
-            const beds = parseInt(selectedOpt.getAttribute('data-beds')) || 1;
-            const roomText = selectedOpt.text;
+            const beds = parseInt(selectedOpt.getAttribute('data-beds'), 10) || 1;
+            const roomKey = roomSelect.value;
+            const roomText = selectedOpt.dataset.origText || selectedOpt.text;
             const unitPrice = parseFloat(selectedOpt.getAttribute('data-price')) || 0;
 
             // Gather all registrants in this submission
@@ -2381,40 +2487,38 @@
                 firstName: document.getElementById('input-first-name').value.trim(),
                 lastName: document.getElementById('input-last-name').value.trim(),
                 email: primaryEmail,
-                section: document.getElementById('input-section').value,
-                price: `$${unitPrice}/person`
+                section: document.getElementById('input-section').value
             }];
 
             if (beds > 1 && beds <= 3) {
                 const chkPerm = document.getElementById('chk-permission');
                 const chkPay = document.getElementById('chk-payment');
                 if (!chkPerm.checked || !chkPay.checked) {
-                    alert('Please confirm both room reservation checkboxes before submitting.');
+                    showFormError('Confirmation Required', 'Please check both room reservation confirmation boxes before submitting.');
                     return;
                 }
 
                 for (let i = 2; i <= beds; i++) {
-                    const pEmail = document.getElementById(`partner-${i}-email`).value.trim().toLowerCase();
                     registrants.push({
                         firstName: document.getElementById(`partner-${i}-first`).value.trim(),
                         lastName: document.getElementById(`partner-${i}-last`).value.trim(),
-                        email: pEmail,
-                        section: document.getElementById(`partner-${i}-section`).value,
-                        price: `$${unitPrice}/person`
+                        email: document.getElementById(`partner-${i}-email`).value.trim().toLowerCase(),
+                        section: document.getElementById(`partner-${i}-section`).value
                     });
                 }
             }
 
-            // Check for duplicate emails among all registrants
-            const duplicateEmail = registrants.find(r => existingRegistrations.includes(r.email));
-            if (duplicateEmail) {
-                document.getElementById('duplicate-error-text').innerText = `An existing registration for email "${duplicateEmail.email}" was already found in the retreat database.`;
-                errorBanner.classList.remove('hidden');
-                window.scrollTo({ top: errorBanner.offsetTop - 100, behavior: 'smooth' });
-                return;
+            // Catch duplicate emails within the same multi-person submission
+            const seenEmails = new Set();
+            for (const r of registrants) {
+                if (seenEmails.has(r.email)) {
+                    document.getElementById('duplicate-error-text').innerText = `Each person in a room reservation must have a unique email address. "${r.email}" was entered more than once.`;
+                    errorBanner.classList.remove('hidden');
+                    errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                seenEmails.add(r.email);
             }
-
-            errorBanner.classList.add('hidden');
 
             // Collect dietary checkboxes & allergies
             const dietaryChecked = Array.from(document.querySelectorAll('input[name="dietary"]:checked')).map(cb => cb.value);
@@ -2422,72 +2526,87 @@
             if (allergies) dietaryChecked.push(`Allergies: ${allergies}`);
             const dietaryStr = dietaryChecked.join(', ') || 'None';
 
-            const webhookUrl = localStorage.getItem('gmcla_webhook_url');
+            // Lock submit button while verifying with Google Sheets
+            isSubmitting = true;
+            const submitBtn = document.getElementById('submit-reg-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            btnText.innerText = 'Verifying & Submitting...';
+            btnIcon.className = 'fa-solid fa-spinner fa-spin';
 
-            // Process each individual registration
-            registrants.forEach(r => {
-                existingRegistrations.push(r.email);
+            try {
+                // Use text/plain to avoid CORS OPTIONS preflight (Apps Script Web Apps require simple requests)
+                const res = await fetch(GOOGLE_SHEETS_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        timestamp: new Date().toISOString(),
+                        roomKey: roomKey,
+                        room: roomText,
+                        dietary: dietaryStr,
+                        registrants: registrants
+                    })
+                });
 
-                if (webhookUrl) {
-                    fetch(webhookUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            timestamp: new Date().toISOString(),
-                            firstName: r.firstName,
-                            lastName: r.lastName,
-                            email: r.email,
-                            section: r.section,
-                            room: roomText,
-                            price: r.price,
-                            dietary: dietaryStr
-                        })
-                    }).catch(err => console.log('Sheets Sync Error:', err));
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
                 }
-            });
 
-            localStorage.setItem('gmcla_registered_emails', JSON.stringify(existingRegistrations));
+                const data = await res.json();
 
-            // --- NEW: Deduct Inventory locally and update UI ---
-            let currentInventory = JSON.parse(localStorage.getItem('gmcla_inventory')) || initialInventory;
-            if (currentInventory[roomSelect.value] && currentInventory[roomSelect.value].type !== 'unlimited') {
-                // If it's a bed tier, deduct the amount of people. If it's a room tier, deduct 1 room.
-                let deduction = (currentInventory[roomSelect.value].type === 'bed') ? registrants.length : 1;
-                
-                currentInventory[roomSelect.value].count -= deduction;
-                if (currentInventory[roomSelect.value].count < 0) currentInventory[roomSelect.value].count = 0;
-                
-                localStorage.setItem('gmcla_inventory', JSON.stringify(currentInventory));
-                updateInventoryUI(); // Refresh the visual cards immediately
+                // Always apply fresh inventory from the server whenever provided
+                if (data && data.inventory) {
+                    currentInventory = data.inventory;
+                    updateInventoryUI();
+                    setSyncBadge('live', 'Live Inventory');
+                }
+
+                if (data && data.result === 'success') {
+                    document.getElementById('retreat-reg-form').classList.add('hidden');
+                    const emailListStr = registrants.map(r => `${r.firstName} ${r.lastName} (${r.email})`).join(', ');
+                    document.getElementById('confirmed-email').innerText = emailListStr;
+                    document.getElementById('confirmed-room').innerText = data.roomLabel || roomText;
+                    document.getElementById('confirmed-total').innerText = `$${data.price || unitPrice}/person`;
+                    document.getElementById('reg-success').classList.remove('hidden');
+                    document.getElementById('reg-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
+                if (data && data.code === 'DUPLICATE_EMAIL') {
+                    document.getElementById('duplicate-error-text').innerText = data.message || 'An existing registration for this email address was already found in the retreat database.';
+                    errorBanner.classList.remove('hidden');
+                    errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else if (data && data.code === 'SOLD_OUT') {
+                    clearAccommodationSelection();
+                    showFormError('Accommodation Unavailable', data.message || 'That room or bed option is no longer available. Please choose another option.');
+                } else {
+                    showFormError('Unable to Submit Registration', (data && data.message) || 'Please review your entries and try again.');
+                }
+            } catch (err) {
+                console.error('Registration submission error:', err);
+                showFormError(
+                    'Connection Error',
+                    'We could not confirm your registration with the database. Please check your connection and try again, or contact retreatcoordinators@membership.gmcla.org.'
+                );
+            } finally {
+                isSubmitting = false;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                btnText.innerText = 'Submit Registration';
+                btnIcon.className = 'fa-solid fa-arrow-right';
             }
-
-            // Display Confirmation UI
-            document.getElementById('retreat-reg-form').classList.add('hidden');
-            
-            const emailListStr = registrants.map(r => `${r.firstName} ${r.lastName} (${r.email})`).join(', ');
-            document.getElementById('confirmed-email').innerText = emailListStr;
-            document.getElementById('confirmed-room').innerText = roomText;
-            document.getElementById('confirmed-total').innerText = `$${unitPrice}/person`;
-            document.getElementById('reg-success').classList.remove('hidden');
         }
 
         function resetRegForm() {
             document.getElementById('retreat-reg-form').reset();
             document.getElementById('retreat-reg-form').classList.remove('hidden');
             document.getElementById('reg-success').classList.add('hidden');
-            document.getElementById('roommates-container').classList.add('hidden');
-            document.getElementById('multi-room-checkboxes').classList.add('hidden');
-            document.getElementById('total-price-display').innerText = '$0';
-
-            // Clear visual selection state
-            document.getElementById('reg-room-select').value = "";
-            document.querySelectorAll('.acc-card').forEach(c => {
-                c.classList.remove('border-amber-400', 'bg-slate-900', 'shadow-[0_0_15px_rgba(245,158,11,0.15)]');
-                c.classList.add('border-slate-800');
-                const check = c.querySelector('.acc-check');
-                if(check) check.classList.add('opacity-0');
-            });
+            document.getElementById('duplicate-error-banner').classList.add('hidden');
+            hideFormError();
+            clearAccommodationSelection();
+            fetchLiveInventory();
         }
     </script>
 </body>
