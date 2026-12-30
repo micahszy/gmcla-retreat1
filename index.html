@@ -196,7 +196,7 @@
                         <i class="fa-solid fa-tree mr-1.5"></i> Common Areas & Activities
                     </button>
                     <button onclick="switchGalleryCategory('past')" id="cat-tab-past" class="gallery-cat-tab flex-1 min-w-[140px] py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-slate-400 hover:text-white">
-                        <i class="fa-solid fa-camera-retro mr-1.5"></i> Retreats of Years Past
+                        <i class="fa-solid fa-camera-retro mr-1.5"></i> Past Retreats
                     </button>
                 </div>
 
@@ -459,74 +459,23 @@
                     </div>
                 </div>
 
-                <!-- CATEGORY 3: RETREATS OF YEARS PAST -->
+                <!-- CATEGORY 3: PAST RETREATS -->
                 <div id="gallery-category-past" class="gallery-category-panel hidden space-y-8">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-amber-500/50 transition cursor-pointer" onclick="openGalleryModal('2023 Group Photos', '2023 Group Photos')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-amber-400 transition relative">
-                                <img src="2023 Group Photos/1.jpg" onerror="handleCardImgError(this, '2023 Group Photos')" class="w-full h-full object-cover">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-purple-500/50 transition cursor-pointer" onclick="openGalleryModal('Past Retreats', 'Past Retreats')">
+                            <div class="h-64 sm:h-72 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-purple-400 transition relative">
+                                <img src="Past Retreats/1.jpg" onerror="handleCardImgError(this, 'Past Retreats')" class="w-full h-full object-cover">
                                 <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
-                                    <i class="fa-solid fa-users text-4xl mb-2 text-amber-400/60"></i>
-                                    <span class="text-xs font-semibold text-slate-300">2023 Group Photos</span>
+                                    <i class="fa-solid fa-users text-5xl mb-3 text-purple-400/60"></i>
+                                    <span class="text-sm font-semibold text-slate-300">Past Retreats Folder</span>
                                 </div>
                             </div>
-                            <div class="p-4 bg-slate-950/80 flex justify-between items-center">
+                            <div class="p-5 bg-slate-950/80 flex justify-between items-center">
                                 <div>
-                                    <h4 class="text-sm font-bold text-white">2023 Highlights</h4>
-                                    <p class="text-xs text-slate-400">Retreat memories from 2023</p>
+                                    <h4 class="text-base font-bold text-white">Past Retreats</h4>
+                                    <p class="text-xs text-slate-400">Memories & highlights from all past GMCLA retreats</p>
                                 </div>
-                                <span class="text-xs text-amber-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-images"></i></span>
-                            </div>
-                        </div>
-
-                        <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-emerald-500/50 transition cursor-pointer" onclick="openGalleryModal('2024 Group Photos', '2024 Group Photos')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-emerald-400 transition relative">
-                                <img src="2024 Group Photos/1.jpg" onerror="handleCardImgError(this, '2024 Group Photos')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
-                                    <i class="fa-solid fa-users text-4xl mb-2 text-emerald-400/60"></i>
-                                    <span class="text-xs font-semibold text-slate-300">2024 Group Photos</span>
-                                </div>
-                            </div>
-                            <div class="p-4 bg-slate-950/80 flex justify-between items-center">
-                                <div>
-                                    <h4 class="text-sm font-bold text-white">2024 Highlights</h4>
-                                    <p class="text-xs text-slate-400">Retreat memories from 2024</p>
-                                </div>
-                                <span class="text-xs text-emerald-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-images"></i></span>
-                            </div>
-                        </div>
-
-                        <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-sky-500/50 transition cursor-pointer" onclick="openGalleryModal('2025 Group Photos', '2025 Group Photos')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-sky-400 transition relative">
-                                <img src="2025 Group Photos/1.jpg" onerror="handleCardImgError(this, '2025 Group Photos')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
-                                    <i class="fa-solid fa-users text-4xl mb-2 text-sky-400/60"></i>
-                                    <span class="text-xs font-semibold text-slate-300">2025 Group Photos</span>
-                                </div>
-                            </div>
-                            <div class="p-4 bg-slate-950/80 flex justify-between items-center">
-                                <div>
-                                    <h4 class="text-sm font-bold text-white">2025 Highlights</h4>
-                                    <p class="text-xs text-slate-400">Retreat memories from 2025</p>
-                                </div>
-                                <span class="text-xs text-sky-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-images"></i></span>
-                            </div>
-                        </div>
-
-                        <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 group hover:border-purple-500/50 transition cursor-pointer" onclick="openGalleryModal('2026 Group Photos', '2026 Group Photos')">
-                            <div class="h-48 bg-slate-950 flex flex-col items-center justify-center text-slate-500 group-hover:text-purple-400 transition relative">
-                                <img src="2026 Group Photos/1.jpg" onerror="handleCardImgError(this, '2026 Group Photos')" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 -z-10">
-                                    <i class="fa-solid fa-users text-4xl mb-2 text-purple-400/60"></i>
-                                    <span class="text-xs font-semibold text-slate-300">2026 Group Photos</span>
-                                </div>
-                            </div>
-                            <div class="p-4 bg-slate-950/80 flex justify-between items-center">
-                                <div>
-                                    <h4 class="text-sm font-bold text-white">2026 Highlights</h4>
-                                    <p class="text-xs text-slate-400">Retreat memories from 2026</p>
-                                </div>
-                                <span class="text-xs text-purple-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-images"></i></span>
+                                <span class="text-xs text-purple-400 font-semibold flex items-center gap-1"><i class="fa-solid fa-images"></i> View Folder Photos</span>
                             </div>
                         </div>
                     </div>
@@ -594,7 +543,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     
-                    <!-- Standard Cabins ($190/person) -->
+                    <!-- Standard Cabins ($200/person) -->
                     <div class="glass-panel rounded-3xl p-6 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition">
                         <div>
                             <div class="flex justify-between items-start mb-4">
@@ -603,7 +552,7 @@
                                     <h3 class="text-2xl font-extrabold font-heading text-white mt-2">Standard Cabins</h3>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-2xl font-black text-amber-400">$190</span>
+                                    <span class="text-2xl font-black text-amber-400">$200</span>
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
@@ -640,11 +589,11 @@
                         </div>
 
                         <a href="#register" onclick="selectTierInForm('standard')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-semibold text-sm transition text-center border border-slate-700 block">
-                            Select Standard ($190/person)
+                            Select Standard ($200/person)
                         </a>
                     </div>
 
-                    <!-- Cabin Plus ($210/person) -->
+                    <!-- Cabin Plus ($220/person) -->
                     <div class="glass-panel rounded-3xl p-6 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition">
                         <div>
                             <div class="flex justify-between items-start mb-4">
@@ -653,7 +602,7 @@
                                     <h3 class="text-2xl font-extrabold font-heading text-white mt-2">Cabin Plus</h3>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-2xl font-black text-emerald-400">$210</span>
+                                    <span class="text-2xl font-black text-emerald-400">$220</span>
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
@@ -684,11 +633,11 @@
                         </div>
 
                         <a href="#register" onclick="selectTierInForm('plus')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 font-semibold text-sm transition text-center border border-slate-700 block">
-                            Select Cabin Plus ($210/person)
+                            Select Cabin Plus ($220/person)
                         </a>
                     </div>
 
-                    <!-- Witherbee Wolfe Den ($230/person) -->
+                    <!-- Witherbee Wolfe Den ($240/person) -->
                     <div class="glass-panel rounded-3xl p-6 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition">
                         <div>
                             <div class="flex justify-between items-start mb-4">
@@ -697,7 +646,7 @@
                                     <h3 class="text-2xl font-extrabold font-heading text-white mt-2">Witherbee Wolfe Den</h3>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-2xl font-black text-rose-400">$230</span>
+                                    <span class="text-2xl font-black text-rose-400">$240</span>
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
@@ -726,11 +675,11 @@
                         </div>
 
                         <a href="#register" onclick="selectTierInForm('witherbee')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-400 font-semibold text-sm transition text-center border border-slate-700 block">
-                            Select Witherbee Den ($230/person)
+                            Select Witherbee Den ($240/person)
                         </a>
                     </div>
 
-                    <!-- Semi-Private Basic ($260/person) -->
+                    <!-- Semi-Private Basic ($270/person) -->
                     <div class="glass-panel rounded-3xl p-6 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition">
                         <div>
                             <div class="flex justify-between items-start mb-4">
@@ -739,7 +688,7 @@
                                     <h3 class="text-2xl font-extrabold font-heading text-white mt-2">Semi-Private Basic</h3>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-2xl font-black text-purple-400">$260</span>
+                                    <span class="text-2xl font-black text-purple-400">$270</span>
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
@@ -768,11 +717,11 @@
                         </div>
 
                         <a href="#register" onclick="selectTierInForm('semi-basic')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-400 font-semibold text-sm transition text-center border border-slate-700 block">
-                            Select Semi-Private Basic ($260/person)
+                            Select Semi-Private Basic ($270/person)
                         </a>
                     </div>
 
-                    <!-- Semi-Private Plus ($275/person) -->
+                    <!-- Semi-Private Plus ($285/person) -->
                     <div class="glass-panel rounded-3xl p-6 border border-slate-800 flex flex-col justify-between hover:border-amber-400 transition shadow-xl">
                         <div>
                             <div class="flex justify-between items-start mb-4">
@@ -781,7 +730,7 @@
                                     <h3 class="text-2xl font-extrabold font-heading text-white mt-2">Semi-Private Plus</h3>
                                 </div>
                                 <div class="text-right">
-                                    <span class="text-2xl font-black text-amber-400">$275</span>
+                                    <span class="text-2xl font-black text-amber-400">$285</span>
                                     <span class="block text-[10px] text-slate-400 uppercase font-semibold">/ person</span>
                                 </div>
                             </div>
@@ -810,7 +759,7 @@
                         </div>
 
                         <a href="#register" onclick="selectTierInForm('semi-plus')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 font-black text-sm transition text-center shadow-lg block">
-                            Select Semi-Private Plus ($275/person)
+                            Select Semi-Private Plus ($285/person)
                         </a>
                     </div>
 
@@ -880,12 +829,12 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                     
-                    <!-- Full Weekend No Overnight ($150/person) -->
+                    <!-- Full Weekend No Overnight ($160/person) -->
                     <div class="glass-panel p-6 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-sky-500/50 transition">
                         <div>
                             <div class="flex justify-between items-center mb-3">
                                 <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-sky-950 text-sky-400 border border-sky-800">Full Weekend Pass</span>
-                                <span class="text-2xl font-black text-sky-400">$150</span>
+                                <span class="text-2xl font-black text-sky-400">$160</span>
                             </div>
                             <h3 class="text-xl font-bold font-heading text-white mb-2">Full Weekend - No Overnight</h3>
                             <p class="text-slate-300 text-sm mb-4 leading-relaxed">Participate in all three days of retreat programming (Friday through Sunday) without staying overnight on-site.</p>
@@ -898,16 +847,16 @@
                         </div>
 
                         <a href="#register" onclick="selectTierInForm('day-full')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 font-semibold text-sm transition text-center border border-slate-700 block">
-                            Select Full Weekend Commuter ($150)
+                            Select Full Weekend Commuter ($160)
                         </a>
                     </div>
 
-                    <!-- Saturday Only ($75/person) -->
+                    <!-- Saturday Only ($85/person) -->
                     <div class="glass-panel p-6 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-amber-500/50 transition">
                         <div>
                             <div class="flex justify-between items-center mb-3">
                                 <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-amber-950 text-amber-400 border border-amber-800">Single Day Pass</span>
-                                <span class="text-2xl font-black text-amber-400">$75</span>
+                                <span class="text-2xl font-black text-amber-400">$85</span>
                             </div>
                             <h3 class="text-xl font-bold font-heading text-white mb-2">Saturday Only - Full Day Programming</h3>
                             <p class="text-slate-300 text-sm mb-4 leading-relaxed">Packed single-day pass covering Saturday’s high-energy schedule from morning rehearsal to late-night social activities!</p>
@@ -921,7 +870,7 @@
                         </div>
 
                         <a href="#register" onclick="selectTierInForm('day-sat')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-semibold text-sm transition text-center border border-slate-700 block">
-                            Select Saturday Only ($75)
+                            Select Saturday Only ($85)
                         </a>
                     </div>
 
@@ -1502,9 +1451,9 @@
                                     
                                     <div class="inventory-scroll pr-2 max-h-[400px] overflow-y-auto space-y-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80 shadow-inner">
                                         
-                                        <!-- Standard Cabins ($190/person) -->
+                                        <!-- Standard Cabins ($200/person) -->
                                         <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-campground mr-1.5"></i> Standard Cabins ($190)</h4>
+                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-campground mr-1.5"></i> Standard Cabins ($200)</h4>
                                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                                 <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="standard-powhatan" onclick="selectVisualAccommodation('standard-powhatan')">
                                                     <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
@@ -1517,7 +1466,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-emerald-400">14 Beds</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-amber-400">$190</span>
+                                                        <span class="text-sm font-black text-amber-400">$200</span>
                                                     </div>
                                                 </div>
 
@@ -1532,7 +1481,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-emerald-400">14 Beds</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-amber-400">$190</span>
+                                                        <span class="text-sm font-black text-amber-400">$200</span>
                                                     </div>
                                                 </div>
 
@@ -1547,7 +1496,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-emerald-400">14 Beds</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-amber-400">$190</span>
+                                                        <span class="text-sm font-black text-amber-400">$200</span>
                                                     </div>
                                                 </div>
 
@@ -1562,7 +1511,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-emerald-400">20 Beds</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-amber-400">$190</span>
+                                                        <span class="text-sm font-black text-amber-400">$200</span>
                                                     </div>
                                                 </div>
 
@@ -1577,15 +1526,15 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-emerald-400">20 Beds</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-amber-400">$190</span>
+                                                        <span class="text-sm font-black text-amber-400">$200</span>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <!-- Cabin Plus - Attached Restroom ($210/person) -->
+                                        <!-- Cabin Plus - Attached Restroom ($220/person) -->
                                         <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-house-medical mr-1.5"></i> Cabin Plus ($210)</h4>
+                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-house-medical mr-1.5"></i> Cabin Plus ($220)</h4>
                                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                                 <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="plus-aztec" onclick="selectVisualAccommodation('plus-aztec')">
                                                     <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
@@ -1598,7 +1547,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-emerald-400">15 Beds</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-emerald-400">$210</span>
+                                                        <span class="text-sm font-black text-emerald-400">$220</span>
                                                     </div>
                                                 </div>
 
@@ -1613,15 +1562,15 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-emerald-400">15 Beds</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-emerald-400">$210</span>
+                                                        <span class="text-sm font-black text-emerald-400">$220</span>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <!-- Witherbee Wolfe Den ($230/person) -->
+                                        <!-- Witherbee Wolfe Den ($240/person) -->
                                         <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-house-user mr-1.5"></i> Witherbee Wolfe Den ($230)</h4>
+                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-house-user mr-1.5"></i> Witherbee Wolfe Den ($240)</h4>
                                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                                                 <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="witherbee-rm1" onclick="selectVisualAccommodation('witherbee-rm1')">
                                                     <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
@@ -1634,7 +1583,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-rose-400">$230</span>
+                                                        <span class="text-sm font-black text-rose-400">$240</span>
                                                     </div>
                                                 </div>
 
@@ -1649,7 +1598,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-emerald-400">5 Beds</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-rose-400">$230</span>
+                                                        <span class="text-sm font-black text-rose-400">$240</span>
                                                     </div>
                                                 </div>
 
@@ -1664,15 +1613,15 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-emerald-400">7 Beds</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-rose-400">$230</span>
+                                                        <span class="text-sm font-black text-rose-400">$240</span>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <!-- Semi-Private Basic - Teen Center ($260/person) -->
+                                        <!-- Semi-Private Basic - Teen Center ($270/person) -->
                                         <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-door-closed mr-1.5"></i> Semi-Private Basic ($260)</h4>
+                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-door-closed mr-1.5"></i> Semi-Private Basic ($270)</h4>
                                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                                                 <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="semi-basic-rm1" onclick="selectVisualAccommodation('semi-basic-rm1')">
                                                     <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
@@ -1685,7 +1634,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-purple-400">$260</span>
+                                                        <span class="text-sm font-black text-purple-400">$270</span>
                                                     </div>
                                                 </div>
                                                 
@@ -1700,7 +1649,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-[11px] font-bold text-emerald-400">1 Room (2 Beds)</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-purple-400">$260</span>
+                                                        <span class="text-sm font-black text-purple-400">$270</span>
                                                     </div>
                                                 </div>
 
@@ -1715,15 +1664,15 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-[11px] font-bold text-emerald-400">1 Room (2 Beds)</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-purple-400">$260</span>
+                                                        <span class="text-sm font-black text-purple-400">$270</span>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <!-- Semi-Private Plus - Main Lodge ($275/person) -->
+                                        <!-- Semi-Private Plus - Main Lodge ($285/person) -->
                                         <div>
-                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-couch mr-1.5"></i> Semi-Private Plus ($275)</h4>
+                                            <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5 flex items-center"><i class="fa-solid fa-couch mr-1.5"></i> Semi-Private Plus ($285)</h4>
                                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                                                 <div class="acc-card relative p-3.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:bg-slate-900 transition flex flex-col justify-between" data-val="semi-plus-rm1" onclick="selectVisualAccommodation('semi-plus-rm1')">
                                                     <div class="acc-check absolute top-2.5 right-2.5 text-amber-400 opacity-0 transition-opacity"><i class="fa-solid fa-circle-check"></i></div>
@@ -1736,7 +1685,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-amber-400">$275</span>
+                                                        <span class="text-sm font-black text-amber-400">$285</span>
                                                     </div>
                                                 </div>
 
@@ -1751,7 +1700,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-[11px] font-bold text-emerald-400">1 Room (2 Beds)</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-amber-400">$275</span>
+                                                        <span class="text-sm font-black text-amber-400">$285</span>
                                                     </div>
                                                 </div>
 
@@ -1766,7 +1715,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-[11px] font-bold text-emerald-400">1 Room (3 Beds)</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-amber-400">$275</span>
+                                                        <span class="text-sm font-black text-amber-400">$285</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1787,7 +1736,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-sky-400">Unlimited</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-sky-400">$150</span>
+                                                        <span class="text-sm font-black text-sky-400">$160</span>
                                                     </div>
                                                 </div>
 
@@ -1802,7 +1751,7 @@
                                                             <span class="text-[9px] uppercase font-bold text-slate-500">Available</span>
                                                             <span class="text-xs font-bold text-sky-400">Unlimited</span>
                                                         </div>
-                                                        <span class="text-sm font-black text-amber-400">$75</span>
+                                                        <span class="text-sm font-black text-amber-400">$85</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1813,35 +1762,35 @@
                                     <!-- Hidden Select containing exact backend logic values -->
                                     <select id="reg-room-select" onchange="handleRoomSelectChange()" class="absolute opacity-0 w-0 h-0 pointer-events-none -z-10" tabindex="-1">
                                         <option value="" data-price="0" data-beds="1">-- Select Specific Room / Cabin / Pass --</option>
-                                        <optgroup label="Standard Cabins ($190/person)">
-                                            <option value="standard-powhatan" data-price="190" data-beds="1">Powhatan (Standard Cabin - $190/person)</option>
-                                            <option value="standard-shoshone" data-price="190" data-beds="1">Shoshone (Standard Cabin - $190/person)</option>
-                                            <option value="standard-iroquois" data-price="190" data-beds="1">Iroquois - Substance Free (Standard - $190/person)</option>
-                                            <option value="standard-wangari" data-price="190" data-beds="1">Wangari (Standard Cabin - $190/person)</option>
-                                            <option value="standard-sequoia" data-price="190" data-beds="1">Sequoia (Standard Cabin - $190/person)</option>
+                                        <optgroup label="Standard Cabins ($200/person)">
+                                            <option value="standard-powhatan" data-price="200" data-beds="1">Powhatan (Standard Cabin - $200/person)</option>
+                                            <option value="standard-shoshone" data-price="200" data-beds="1">Shoshone (Standard Cabin - $200/person)</option>
+                                            <option value="standard-iroquois" data-price="200" data-beds="1">Iroquois - Substance Free (Standard - $200/person)</option>
+                                            <option value="standard-wangari" data-price="200" data-beds="1">Wangari (Standard Cabin - $200/person)</option>
+                                            <option value="standard-sequoia" data-price="200" data-beds="1">Sequoia (Standard Cabin - $200/person)</option>
                                         </optgroup>
-                                        <optgroup label="Cabin Plus - Attached Restroom ($210/person)">
-                                            <option value="plus-aztec" data-price="210" data-beds="1">Aztec (Cabin Plus - $210/person)</option>
-                                            <option value="plus-tongva" data-price="210" data-beds="1">Tongva (Cabin Plus - $210/person)</option>
+                                        <optgroup label="Cabin Plus - Attached Restroom ($220/person)">
+                                            <option value="plus-aztec" data-price="220" data-beds="1">Aztec (Cabin Plus - $220/person)</option>
+                                            <option value="plus-tongva" data-price="220" data-beds="1">Tongva (Cabin Plus - $220/person)</option>
                                         </optgroup>
-                                        <optgroup label="Witherbee Wolfe Den ($230/person)">
-                                            <option value="witherbee-rm1" data-price="230" data-beds="3">Witherbee Room 1 (3 Beds - Must Reserve Full Room - $230/person)</option>
-                                            <option value="witherbee-rm2" data-price="230" data-beds="1">Witherbee Room 2 (Individual Bed - $230/person)</option>
-                                            <option value="witherbee-rm3" data-price="230" data-beds="1">Witherbee Room 3 (Individual Bed - $230/person)</option>
+                                        <optgroup label="Witherbee Wolfe Den ($240/person)">
+                                            <option value="witherbee-rm1" data-price="240" data-beds="3">Witherbee Room 1 (3 Beds - Must Reserve Full Room - $240/person)</option>
+                                            <option value="witherbee-rm2" data-price="240" data-beds="1">Witherbee Room 2 (Individual Bed - $240/person)</option>
+                                            <option value="witherbee-rm3" data-price="240" data-beds="1">Witherbee Room 3 (Individual Bed - $240/person)</option>
                                         </optgroup>
-                                        <optgroup label="Semi-Private Basic - Teen Center ($260/person)">
-                                            <option value="semi-basic-rm1" data-price="260" data-beds="3">Semi-Private Basic Room 1 (3 Beds - Must Reserve Full Room - $260/person)</option>
-                                            <option value="semi-basic-rm2" data-price="260" data-beds="2">Semi-Private Basic Room 2 (2 Beds - Must Reserve Full Room - $260/person)</option>
-                                            <option value="semi-basic-rm3" data-price="260" data-beds="2">Semi-Private Basic Room 3 (2 Beds - Must Reserve Full Room - $260/person)</option>
+                                        <optgroup label="Semi-Private Basic - Teen Center ($270/person)">
+                                            <option value="semi-basic-rm1" data-price="270" data-beds="3">Semi-Private Basic Room 1 (3 Beds - Must Reserve Full Room - $270/person)</option>
+                                            <option value="semi-basic-rm2" data-price="270" data-beds="2">Semi-Private Basic Room 2 (2 Beds - Must Reserve Full Room - $270/person)</option>
+                                            <option value="semi-basic-rm3" data-price="270" data-beds="2">Semi-Private Basic Room 3 (2 Beds - Must Reserve Full Room - $270/person)</option>
                                         </optgroup>
-                                        <optgroup label="Semi-Private Plus - Main Lodge ($275/person)">
-                                            <option value="semi-plus-rm1" data-price="275" data-beds="3">Semi-Private Plus Bedroom 1 (3 Beds - Must Reserve Full Room - $275/person)</option>
-                                            <option value="semi-plus-rm2" data-price="275" data-beds="2">Semi-Private Plus Bedroom 2 (2 Beds - Must Reserve Full Room - $275/person)</option>
-                                            <option value="semi-plus-rm3" data-price="275" data-beds="3">Semi-Private Plus Bedroom 3 (3 Beds - Must Reserve Full Room - $275/person)</option>
+                                        <optgroup label="Semi-Private Plus - Main Lodge ($285/person)">
+                                            <option value="semi-plus-rm1" data-price="285" data-beds="3">Semi-Private Plus Bedroom 1 (3 Beds - Must Reserve Full Room - $285/person)</option>
+                                            <option value="semi-plus-rm2" data-price="285" data-beds="2">Semi-Private Plus Bedroom 2 (2 Beds - Must Reserve Full Room - $285/person)</option>
+                                            <option value="semi-plus-rm3" data-price="285" data-beds="3">Semi-Private Plus Bedroom 3 (3 Beds - Must Reserve Full Room - $285/person)</option>
                                         </optgroup>
                                         <optgroup label="Commuter Day Passes (No Overnight)">
-                                            <option value="day-full" data-price="150" data-beds="1">Full Weekend Commuter Pass ($150/person)</option>
-                                            <option value="day-sat" data-price="75" data-beds="1">Saturday Only Full Day Pass ($75/person)</option>
+                                            <option value="day-full" data-price="160" data-beds="1">Full Weekend Commuter Pass ($160/person)</option>
+                                            <option value="day-sat" data-price="85" data-beds="1">Saturday Only Full Day Pass ($85/person)</option>
                                         </optgroup>
                                     </select>
                                 </div>
