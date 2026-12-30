@@ -2419,39 +2419,155 @@
             }
         }
 
+        let inventoryRequestSeq = 0;
+
+        // Safe JSONP fallback for browsers/iframes that block fetch() across Apps Script's 302 redirect
+        function fetchInventoryViaJsonp(timeoutMs = 12000) {
+            return new Promise((resolve, reject) => {
+                const cbName = `gmclaInvCb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+                const script = document.createElement('script');
+                let settled = false;
+
+                const cleanup = () => {
+                    clearTimeout(timer);
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try {
+                        delete window[cbName];
+                    } catch (_) {
+                        window[cbName] = undefined;
+                    }
+                };
+
+                const timer = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error('JSONP request timed out. Confirm Code.gs is deployed as a New version with "Who has access" set to "Anyone".'));
+                }, timeoutMs);
+
+                window[cbName] = (payload) => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    if (payload && payload.result === 'success' && payload.inventory) {
+                        resolve(payload);
+                    } else {
+                        reject(new Error((payload && payload.message) || 'Invalid JSONP inventory payload.'));
+                    }
+                };
+
+                script.async = true;
+                script.src = `${GOOGLE_SHEETS_URL}?callback=${encodeURIComponent(cbName)}&t=${Date.now()}`;
+                script.onerror = () => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error('Could not load inventory script from Google Sheets.'));
+                };
+                script.onload = () => {
+                    // Classic scripts run synchronously before onload; give a brief grace period before flagging missing callback
+                    setTimeout(() => {
+                        if (settled) return;
+                        settled = true;
+                        cleanup();
+                        reject(new Error('Apps Script did not invoke the JSONP callback. Redeploy Code.gs as a New version.'));
+                    }, 50);
+                };
+
+                document.head.appendChild(script);
+            });
+        }
+
         async function fetchLiveInventory() {
+            const reqId = ++inventoryRequestSeq;
             setSyncBadge('loading', 'Checking Live Availability...');
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 12000);
+            const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
 
             try {
+                // Avoid cache: 'no-store' to prevent cross-origin preflight/redirect issues with Google Apps Script
                 const res = await fetch(`${GOOGLE_SHEETS_URL}?t=${Date.now()}`, {
                     method: 'GET',
-                    cache: 'no-store',
-                    signal: controller.signal
+                    credentials: 'omit',
+                    redirect: 'follow',
+                    signal: controller ? controller.signal : undefined
                 });
 
+                if (reqId !== inventoryRequestSeq) return;
+
                 if (!res.ok) {
-                    throw new Error(`HTTP ${res.status}`);
+                    const err = new Error(`HTTP ${res.status} from Google Sheets Web App.`);
+                    err.isConfigError = true;
+                    throw err;
                 }
 
-                const data = await res.json();
+                const rawText = await res.text();
+                const trimmed = rawText.trim();
+
+                // Detect common Google Apps Script deployment / access misconfigurations
+                if (/script function not found:\s*doget/i.test(trimmed)) {
+                    const err = new Error('Apps Script is missing doGet(). Paste the latest Code.gs and deploy a New version.');
+                    err.isConfigError = true;
+                    throw err;
+                }
+                if (/accounts\.google\.com|servicelogin|you need access/i.test(trimmed)) {
+                    const err = new Error('Google Sheets Web App requires public access. Set "Execute as: Me" and "Who has access: Anyone".');
+                    err.isConfigError = true;
+                    throw err;
+                }
+                if (trimmed.startsWith('<')) {
+                    const err = new Error('Google Sheets returned an HTML page instead of inventory JSON. Verify your /exec deployment URL.');
+                    err.isConfigError = true;
+                    throw err;
+                }
+
+                let data;
+                try {
+                    data = JSON.parse(trimmed);
+                } catch (_) {
+                    const err = new Error('Google Sheets returned invalid JSON for live inventory.');
+                    err.isConfigError = true;
+                    throw err;
+                }
+
                 if (data && data.result === 'success' && data.inventory) {
                     currentInventory = data.inventory;
                     updateInventoryUI();
                     setSyncBadge('live', 'Live Inventory');
-                } else {
-                    throw new Error((data && data.message) || 'Invalid inventory payload');
+                    return;
                 }
+
+                const err = new Error((data && data.message) || 'Invalid inventory payload');
+                err.isConfigError = true;
+                throw err;
             } catch (err) {
-                console.error('Live inventory sync error:', err);
-                setSyncBadge(
-                    'error',
-                    'Live Sync Unavailable',
-                    'Could not load live bed counts from Google Sheets. Availability will still be verified when you submit.'
-                );
+                if (reqId !== inventoryRequestSeq) return;
+
+                // If fetch failed due to CORS/redirect blocking or timeout, retry via JSONP fallback
+                if (!err || !err.isConfigError) {
+                    console.warn('Live inventory fetch() failed; attempting JSONP fallback:', err);
+                    try {
+                        const jsonpData = await fetchInventoryViaJsonp(12000);
+                        if (reqId !== inventoryRequestSeq) return;
+                        currentInventory = jsonpData.inventory;
+                        updateInventoryUI();
+                        setSyncBadge('live', 'Live Inventory');
+                        return;
+                    } catch (jsonpErr) {
+                        if (reqId !== inventoryRequestSeq) return;
+                        console.error('Live inventory JSONP fallback also failed:', jsonpErr);
+                    }
+                } else {
+                    console.error('Live inventory sync config error:', err);
+                }
+
+                const noteMessage = (err && err.isConfigError)
+                    ? err.message
+                    : 'Could not load live bed counts from Google Sheets. Availability will still be verified when you submit.';
+
+                setSyncBadge('error', 'Live Sync Unavailable', noteMessage);
             } finally {
-                clearTimeout(timeoutId);
+                if (timeoutId) clearTimeout(timeoutId);
             }
         }
 
